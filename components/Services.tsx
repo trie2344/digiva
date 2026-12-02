@@ -1,166 +1,135 @@
 
 const services = [
   {
-    icon: "palette",
-    tag: "UI/UX & Branding",
-    title: "Professional Website Design",
+    number: "01",
+    category: "CORP",
+    title: "Website Company Profile",
     description:
-      "Desain visual berkelas dunia yang diriset khusus sesuai profil target audiens brand Anda. Estetika modern, hierarki informatif, dan kenyamanan pengguna maksimal.",
-    features: [
-      "Figma Prototype & Design System",
-      "User Journey Mapping & Wireframe",
-      "Revisi Terarah hingga Approval",
-    ],
+      "Tampilkan bisnis Anda secara profesional. Website company profile membantu calon pelanggan mengenal bisnis, memahami layanan, melihat keunggulan, dan menemukan informasi kontak resmi dengan mudah.",
+    detail: "Citra Brand · Kepercayaan",
+    highlight: "Profil Lengkap",
   },
   {
-    icon: "dashboard_customize",
-    tag: "CMS & Flexible",
-    title: "WordPress & Elementor Dev",
+    number: "02",
+    category: "CONVERT",
+    title: "Landing Page",
     description:
-      "Solusi ideal bagi perusahaan yang menginginkan kemudahan update konten mandiri secara visual (drag-and-drop) tanpa ketergantungan programmer terus-menerus.",
-    features: [
-      "Elementor Pro License Included",
-      "Pelatihan Admin CMS 1-on-1",
-      "Konfigurasi Keamanan & Anti-Spam",
-    ],
+      "Sampaikan penawaran Anda dengan lebih terarah. Landing page dirancang khusus untuk memperkenalkan produk, layanan, atau kampanye promosi tertentu dengan alur persuasif yang mendorong konversi.",
+    detail: "High-Conversion · Iklan & Leads",
+    highlight: "Fokus Tunggal",
   },
   {
-    icon: "code",
-    tag: "Next.js / Laravel",
-    title: "Custom Web Development",
+    number: "03",
+    category: "COMMERCE",
+    title: "Toko Online (E-Commerce)",
     description:
-      "Pengembangan website dan aplikasi berbasis web dengan arsitektur skalabel modern. Sangat pas untuk alur bisnis rumit, integrasi API, database spesifik, dan SaaS.",
-    features: [
-      "Clean Code & Skalabilitas Enterprise",
-      "Integrasi RESTful API & 3rd Party",
-      "Keamanan Data & Role Management",
-    ],
+      "Perluas jangkauan penjualan bisnis Anda. Bangun toko online mandiri yang memudahkan pelanggan menjelajahi katalog produk, melakukan pemesanan, dan menyelesaikan transaksi terintegrasi 24 jam.",
+    detail: "Payment & Ongkir Otomatis",
+    highlight: "Toko Mandiri",
   },
   {
-    icon: "bolt",
-    tag: "High Conversion",
-    title: "Landing Page Konversi Tinggi",
+    number: "04",
+    category: "CMS",
+    title: "Website WordPress",
     description:
-      "Dirancang khusus untuk kampanye iklan Google Ads, TikTok Ads, dan Meta Ads. Copywriting persuasif, loading di bawah 1.5 detik, dan form yang meminimalisir churn.",
-    features: [
-      "Optimasi A/B Test Friendly",
-      "Direct WhatsApp Lead Routing",
-      "Tracking Pixel & Google Analytics 4",
-    ],
+      "Kelola website Anda secara fleksibel. Website berbasis WordPress memberikan kendali mandiri untuk mengedit halaman, mengunggah portofolio, mempublikasikan artikel, tanpa harus tergantung pada developer.",
+    detail: "CMS Intuitif · Mudah Dikelola",
+    highlight: "User-Friendly",
   },
   {
-    icon: "storefront",
-    tag: "Payment & Courier Ready",
-    title: "E-Commerce Storefront",
+    number: "05",
+    category: "REVAMP",
+    title: "Pembaruan Website (Redesign)",
     description:
-      "Toko online mandiri yang terhubung otomatis dengan sistem pembayaran Indonesia (QRIS, VA Bank, GoPay) serta kurir pengiriman terlengkap dengan ongkir otomatis.",
-    features: [
-      "Midtrans / Xendit / Tripay Integration",
-      "Hitung Ongkir JNE, J&T, SiCepat Otomatis",
-      "Manajemen Stok & Notifikasi WhatsApp",
-    ],
+      "Saatnya website Anda berkembang bersama bisnis. Kami merombak website lama agar memiliki tampilan estetis kontemporer, struktur rapi, performa cepat, dan keamanan server yang terjamin.",
+    detail: "Modernisasi · Speed Optimization",
+    highlight: "Upgrade Total",
   },
   {
-    icon: "autorenew",
-    tag: "Revamp & Speed Boost",
-    title: "Website Redesign & Revamp",
+    number: "06",
+    category: "CUSTOM",
+    title: "Pengembangan Website Khusus",
     description:
-      "Website Anda terasa lambat, kuno, dan sepi pelanggan? Kami audit menyeluruh dan rombak total menjadi website modern yang kredibel dan siap bersaing di era digital.",
-    features: [
-      "Audit UX & Rekomendasi Konversi",
-      "Pemulihan Kecepatan Skor 90+",
-      "Migrasi Konten Aman Tanpa Hilang SEO",
-    ],
+      "Solusi digital yang mengikuti cara kerja bisnis Anda. Kami mengembangkan portal web internal, sistem booking kustom, kalkulator interaktif, atau integrasi API kompleks sesuai alur operasional.",
+    detail: "Custom Stack · API Integration",
+    highlight: "Bespoke Code",
   },
 ];
 
-export default function Services() {
+type ServicesProps = {
+  limit?: number;
+};
+
+export default function Services({ limit }: ServicesProps) {
+  const visibleServices =
+    typeof limit === "number" ? services.slice(0, limit) : services;
+
   return (
     <section
-      className="w-full py-20 lg:py-28 relative bg-surface"
-      id="layanan"
+      id="layanan-kami"
+      className="w-full border-y border-border-subtle bg-bg-main py-20 sm:py-24 lg:py-28"
     >
-      <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-tablet xl:px-margin">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 reveal">
-          <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bg-main border border-border-subtle text-primary font-semibold text-xs mb-3 shadow-xs">
-              <span className="material-symbols-outlined text-[16px] text-primary">
-                widgets
-              </span>
-              Solusi Menyeluruh
-            </div>
-
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl text-primary font-extrabold tracking-tight">
-              Layanan Pengembangan Web Terintegrasi
-            </h2>
-
-            <p className="mt-3 text-sm sm:text-base text-muted leading-relaxed">
-              Setiap bisnis memiliki keunikan. Kami menyediakan spektrum solusi
-              mulai dari website instan WordPress hingga arsitektur custom
-              berskala enterprise.
+      <div className="mx-auto w-full max-w-[1440px] px-gutter-mobile md:px-margin-tablet lg:px-margin">
+        {/* SECTION HEADER */}
+        <div className="grid grid-cols-1 gap-8 border-b border-border-subtle pb-10 sm:pb-12 lg:grid-cols-2 lg:items-end lg:gap-16 lg:pb-14">
+          <div>
+            <p className="relative mb-6 inline-flex px-3 py-2 font-label text-[10px] font-bold uppercase tracking-[0.2em] text-muted sm:text-xs">
+              <span className="absolute right-0 top-0 h-3 w-3 border-r border-t border-accent/50" />
+              <span className="absolute bottom-0 left-0 h-3 w-3 border-b border-l border-accent/50" />
+              Layanan Kami
             </p>
+
+            <h2 className="font-headline text-3xl font-bold leading-[1.12] tracking-tight text-primary sm:text-4xl lg:text-5xl">
+              Solusi Website untuk Setiap Kebutuhan Bisnis.
+            </h2>
           </div>
 
-          <a
-            className="inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline transition-colors group"
-            href="#kontak"
-          >
-            <span>Kebutuhan khusus di luar paket?</span>
-            <span className="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">
-              arrow_forward
-            </span>
-          </a>
+          <div className="max-w-2xl lg:justify-self-end">
+            <p className="text-sm leading-[1.9] text-muted sm:text-base lg:text-[17px]">
+              Setiap bisnis memiliki kebutuhan digital yang berbeda. Kami
+              menyediakan solusi website yang fleksibel, mulai dari membangun
+              kehadiran digital hingga mengembangkan sistem operasional.
+            </p>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter reveal">
-          {services.map((service) => (
-            <div
-              key={service.title}
-              className="flex flex-col justify-between p-space-lg rounded-2xl bg-bg-main border border-border-subtle shadow-sm hover:shadow-md hover:border-primary/40 hover:-translate-y-1.5 transition-all duration-300 group"
+        {/* SERVICE GRID */}
+        <div className="grid grid-cols-1 gap-4 pt-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+          {visibleServices.map((service) => (
+            <article
+              key={service.number}
+              className="group flex min-h-[340px] flex-col justify-between border border-border-subtle bg-bg-main p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary sm:p-7 lg:min-h-[360px] lg:p-8"
             >
               <div>
-                <div className="w-12 h-12 rounded-xl bg-surface border border-border-subtle flex items-center justify-center text-primary mb-6 group-hover:bg-accent group-hover:border-primary/20 transition-colors">
-                  <span className="material-symbols-outlined text-[26px]">
-                    {service.icon}
+                <div className="flex items-center justify-between">
+                  <span className="font-label text-[10px] tracking-wider text-muted sm:text-xs">
+                    {service.number} / {service.category}
+                  </span>
+
+                  <span className="material-symbols-outlined text-xl text-muted transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-primary">
+                    north_east
                   </span>
                 </div>
 
-                <div className="flex items-center gap-2 mb-3">
-                  <span className="px-2.5 py-0.5 rounded-md bg-surface border border-border-subtle text-muted font-semibold text-xs">
-                    {service.tag}
-                  </span>
-                </div>
-
-                <h3 className="text-lg font-bold text-primary mb-3">
+                <h3 className="mt-12 font-headline text-xl font-semibold leading-snug tracking-tight text-primary sm:text-2xl">
                   {service.title}
                 </h3>
 
-                <p className="text-xs sm:text-sm text-muted mb-6 leading-relaxed">
+                <p className="mt-4 text-sm leading-[1.9] text-muted">
                   {service.description}
                 </p>
-
-                <ul className="flex flex-col gap-2.5 text-xs text-muted mb-6">
-                  {service.features.map((feature) => (
-                    <li key={feature} className="flex items-center gap-2">
-                      <span className="material-symbols-outlined text-primary text-[16px]">
-                        check_circle
-                      </span>
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
               </div>
 
-              <a
-                className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-primary group-hover:text-black transition-colors pt-4 border-t border-border-subtle"
-                href="#kontak"
-              >
-                <span>Pelajari Layanan</span>
-                <span className="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">
-                  arrow_forward
+              <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-5">
+                <span className="text-[10px] font-medium uppercase tracking-wider text-muted sm:text-[11px]">
+                  {service.detail}
                 </span>
-              </a>
-            </div>
+
+                <span className="font-label text-[9px] font-bold uppercase tracking-wider text-secondary sm:text-[10px]">
+                  {service.highlight}
+                </span>
+              </div>
+            </article>
           ))}
         </div>
       </div>

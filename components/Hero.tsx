@@ -1,223 +1,210 @@
+import Link from "next/link";
 
 export default function Hero() {
   return (
-    <section className="relative isolate w-full overflow-hidden bg-grid-pattern pb-16 pt-10 sm:pb-20 lg:pb-24 lg:pt-16">
-      {/* BACKGROUND DECORATION */}
-      <div className="pointer-events-none absolute -right-40 top-10 -z-10 h-[500px] w-[500px] rounded-full bg-accent/15 blur-[120px]" />
-      <div className="pointer-events-none absolute -left-40 top-1/3 -z-10 h-[400px] w-[400px] rounded-full bg-accent/10 blur-[120px]" />
+    <section className="relative w-full overflow-hidden bg-bg-main py-16 sm:py-20 lg:py-24 xl:py-28">
+      <div className="mx-auto w-full max-w-[1440px] px-gutter-mobile md:px-margin-tablet lg:px-margin">
 
-      <div className="relative z-10 mx-auto max-w-[1280px] px-margin-mobile md:px-margin-tablet xl:px-margin">
+        <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-8 xl:gap-10">
 
-       {/* MAIN HERO */}
-<div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[1fr_0.9fr] lg:gap-6 xl:gap-10">
+          {/* LEFT CONTENT */}
+          <div className="relative z-10 flex flex-col items-start lg:col-span-7">
 
-  {/* LEFT CONTENT */}
-  <div className="reveal is-visible relative z-20 flex min-w-0 flex-col items-start lg:py-8">
-            {/* BADGE */}
-            <div className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-border-subtle bg-surface/90 px-4 py-2 shadow-sm backdrop-blur-sm">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full border border-primary/30 bg-accent" />
+            {/* EYEBROW */}
+            <div className="mb-7 inline-flex items-center gap-3 border border-border-subtle bg-surface px-3.5 py-2.5">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping bg-accent opacity-60" />
+                <span className="relative h-2 w-2 bg-accent" />
               </span>
-              <span className="text-xs font-semibold text-text-main sm:text-sm">
-                Partner Digital Terpercaya untuk Pertumbuhan Bisnis Anda
+
+              <span className="font-label text-[10px] font-semibold uppercase tracking-[0.12em] text-text-main sm:text-xs">
+                Digital Solution Studio
               </span>
             </div>
 
-            
-{/* HEADLINE */}
-<h1 className="max-w-2xl text-[2.5rem] font-extrabold leading-[1.12] tracking-[-0.045em] text-primary sm:text-5xl lg:text-[3.7rem] xl:text-[4.15rem]">
-  Bangun Website Profesional untuk{" "}
-  <span className="relative inline-block whitespace-nowrap">
-    <span className="relative z-10">Mengembangkan</span>
-    <span className="absolute bottom-1 left-0 -z-0 h-3 w-full -rotate-2 rounded-sm bg-accent sm:h-4" />
-  </span>{" "}
-  Bisnis Anda.
-</h1>
+            {/* HEADLINE */}
+            <h1 className="max-w-none font-headline text-[2.75rem] font-bold leading-[1.04] tracking-[-0.055em] text-primary sm:text-5xl lg:text-[3.75rem] xl:text-[4.35rem]">
+              Website yang Membuat Bisnis Anda{" "}
+              <span className="relative inline">
+                Lebih Dipercaya
+                <span className="absolute -bottom-1 left-0 -z-0 h-[5px] w-full bg-accent sm:h-2" />
+              </span>{" "}
+              dan Mudah Ditemukan.
+            </h1>
 
-{/* DESCRIPTION */}
-<p className="mt-6 max-w-xl text-[15px] leading-[1.85] text-muted sm:text-lg sm:leading-relaxed">
-  DIGIVA membantu bisnis membangun kehadiran digital melalui website yang modern, responsif, dan dirancang untuk memberikan pengalaman terbaik bagi pelanggan.
-</p>
+            {/* DESCRIPTION */}
+            <p className="mt-7 w-full max-w-2xl text-sm leading-[1.9] text-muted sm:text-base lg:text-[17px]">
+              Kami membantu bisnis membangun website profesional yang memperkuat citra brand, menampilkan keunggulan bisnis, dan memudahkan calon pelanggan mengenal serta memilih layanan Anda.
+            </p>
 
             {/* CTA */}
-            <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-              <a
-                className="group inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-accent px-6 py-4 text-sm font-bold text-primary shadow-md transition-all duration-300 hover:-translate-y-1 hover:bg-accent-hover hover:shadow-lg sm:px-7 sm:text-base"
-                href="https://wa.me/6281234567890?text=Halo%20DIGIVA,%20saya%20ingin%20konsultasi%20pembuatan%20website%20bisnis."
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <span className="material-symbols-outlined text-[20px]">
-                  chat
-                </span>
-                <span>Konsultasi Gratis via WhatsApp</span>
-                <span className="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1">
-                  arrow_forward
-                </span>
-              </a>
+            <div className="mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+              <Link href="/kontak" className="group inline-flex min-h-14 items-center justify-center gap-4 bg-primary px-7 py-4 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-all duration-300 hover:bg-accent hover:text-primary sm:text-sm">
+  <span>Konsultasikan Proyek Anda</span>
+  <span className="material-symbols-outlined text-lg transition-transform duration-300 group-hover:translate-x-1">
+    arrow_forward
+  </span>
+</Link>
 
-              <a
-                className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full border border-border-subtle bg-surface px-6 py-4 text-sm font-semibold text-primary shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:bg-white sm:text-base"
-                href="#paket-harga"
-              >
-                <span className="material-symbols-outlined text-[20px] text-muted">
-                  layers
-                </span>
-                <span>Eksplor Portofolio &amp; Paket</span>
-              </a>
+              <Link href="/portofolio" className="group inline-flex min-h-14 items-center justify-center gap-3 border border-border-subtle bg-surface px-6 py-4 text-xs font-semibold uppercase tracking-[0.1em] text-primary transition-all duration-300 hover:border-primary hover:bg-primary hover:text-white sm:text-sm">
+  <span>Lihat Proyek Kami</span>
+  <span className="material-symbols-outlined text-base transition-transform duration-300 group-hover:translate-y-1">
+    arrow_downward
+  </span>
+</Link>
             </div>
 
-            {/* SMALL TRUST TEXT */}
-            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-muted sm:text-sm">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-base text-primary">
-                  check_circle
-                </span>
-                Website Profesional
+            {/* MICROCOPY */}
+            <div className="mt-8 flex max-w-lg items-center gap-3 border-t border-border-subtle pt-5">
+              <span className="material-symbols-outlined mt-0.5 text-lg text-muted">
+                verified
               </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-base text-primary">
-                  check_circle
-                </span>
-                Desain Responsif
-              </span>
+
+              <p className="text-[10px] font-medium leading-relaxed tracking-wide text-muted sm:text-xs">
+                Desain Sesuai Identitas Bisnis
+                <span className="mx-2 text-accent">/</span>
+                Responsif
+                <span className="mx-2 text-accent">/</span>
+                Dibangun Sesuai Kebutuhan
+              </p>
             </div>
           </div>
 
-         {/* RIGHT VISUAL */}
-<div className="reveal is-visible relative z-20 mx-auto w-full min-w-0 max-w-[460px] scale-[0.92] opacity-100 lg:mt-0">
-            {/* BACKGROUND SHAPES */}
-            <div className="absolute left-[15%] top-[8%] h-[75%] w-[75%] rotate-[-12deg] rounded-[3rem] bg-accent/80" />
-            <div className="absolute right-0 top-[12%] h-24 w-24 rounded-full border-[18px] border-primary/5" />
-            <div className="absolute bottom-[8%] left-[4%] h-20 w-20 rounded-full bg-accent/20 blur-xl" />
+          {/* RIGHT VISUAL SHOWCASE */}
+          <div className="relative mt-2 lg:col-span-5 lg:mt-0">
 
-            {/* DECORATIVE ORBIT */}
-            <div className="absolute left-[4%] top-[20%] h-[60%] w-[92%] rotate-[-20deg] rounded-[50%] border border-dashed border-primary/20" />
+            {/* DECORATIVE BACKGROUND */}
+            <div className="absolute -right-3 -top-3 hidden h-full w-full border border-border-subtle sm:block" />
 
-            {/* PAGE SPEED CARD */}
-            <div className="animate-float-slow absolute -left-1 top-[8%] z-30 flex items-center gap-3 rounded-2xl border border-border-subtle bg-surface/95 p-3 shadow-xl backdrop-blur-md sm:-left-4 sm:p-4">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-primary">
-                <span className="material-symbols-outlined text-xl">
-                  speed
-                </span>
-              </div>
-              <div>
-                <p className="text-[11px] font-bold text-muted">
-                  PageSpeed Score
-                </p>
-                <p className="text-lg font-black leading-tight text-primary">
-                  99
-                </p>
-              </div>
-            </div>
+            <div className="absolute -bottom-5 -left-5 hidden h-28 w-28 bg-accent sm:block" />
 
-            {/* FLOATING CODE CARD */}
-            <div className="animate-float-delayed absolute -right-1 top-[17%] z-30 flex h-14 w-14 items-center justify-center rounded-2xl border border-border-subtle bg-surface shadow-xl sm:-right-3 sm:h-16 sm:w-16">
-              <span className="material-symbols-outlined text-3xl text-primary">
-                code
-              </span>
-            </div>
+            {/* BROWSER WINDOW */}
+            <div className="relative z-10 border border-border-subtle bg-surface shadow-[0_18px_55px_rgba(0,0,0,0.07)]">
 
-            {/* LAPTOP */}
-            <div className="relative z-20 mx-auto w-[84%] pt-14 sm:pt-12">
+              {/* BROWSER BAR */}
+              <div className="flex items-center justify-between gap-3 border-b border-border-subtle bg-bg-main px-3 py-3.5 sm:px-5">
 
-              {/* SCREEN FRAME */}
-              <div className="relative overflow-hidden rounded-t-[1.4rem] border-[7px] border-[#292929] bg-[#171717] shadow-2xl sm:rounded-t-[1.8rem] sm:border-[9px]">
+                <div className="flex shrink-0 items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#E6A39A]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#E8CA79]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#A8C79B]" />
+                </div>
 
-                {/* BROWSER BAR */}
-                <div className="flex h-9 items-center justify-between border-b border-white/10 bg-[#222222] px-3 sm:h-11 sm:px-4">
-                  <div className="flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-[#E57373]" />
-                    <span className="h-2 w-2 rounded-full bg-[#FFD54F]" />
-                    <span className="h-2 w-2 rounded-full bg-accent" />
-                  </div>
-                  <div className="mx-3 flex h-5 max-w-[190px] flex-1 items-center justify-center gap-1 rounded-md bg-[#333333] px-2 text-[8px] text-white/60 sm:h-6 sm:text-[9px]">
-                    <span className="material-symbols-outlined text-[11px]">
+                <div className="flex min-w-0 flex-1 justify-center">
+                  <div className="flex w-full max-w-[230px] items-center justify-center gap-2 border border-border-subtle bg-surface px-2 py-1.5">
+                    <span className="material-symbols-outlined text-[11px] text-muted">
                       lock
                     </span>
-                    digiva.digital
+                    <span className="truncate font-mono text-[8px] tracking-wide text-muted sm:text-[9px]">
+                      preview.digiva.id
+                    </span>
                   </div>
-                  <span className="material-symbols-outlined text-sm text-white/50">
-                    more_horiz
+                </div>
+
+                <span className="material-symbols-outlined shrink-0 text-base text-muted">
+                  more_horiz
+                </span>
+              </div>
+
+              {/* PREVIEW BODY */}
+              <div className="p-4 sm:p-6 md:p-8">
+
+                {/* PROJECT HEADER */}
+                <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle pb-5">
+
+                  <div>
+                    <span className="font-headline text-xl font-bold uppercase tracking-[-0.06em] text-primary sm:text-2xl">
+                      ARKANA
+                    </span>
+                    <p className="mt-1 font-mono text-[8px] uppercase tracking-[0.15em] text-muted sm:text-[9px]">
+                      Architecture & Interior
+                    </p>
+                  </div>
+
+                  <span className="border border-border-subtle px-2.5 py-1.5 font-mono text-[8px] uppercase tracking-wider text-muted sm:text-[9px]">
+                    Website Concept
                   </span>
                 </div>
 
-                {/* SCREEN CONTENT */}
-                <div className="relative min-h-[245px] overflow-hidden bg-[#F5F5F0] p-4 sm:min-h-[315px] sm:p-6">
+                {/* WEBSITE MOCKUP */}
+                <div className="grid grid-cols-12 items-center gap-3 sm:gap-5">
 
-                  {/* MINI WEBSITE HEADER */}
-                  <div className="flex items-center justify-between border-b border-black/10 pb-3">
-                    <div className="flex items-center gap-2">
-                      <div className="flex h-6 w-6 items-center justify-center rounded-md bg-accent text-xs font-black text-black">
-                        D
-                      </div>
-                      <span className="text-[10px] font-extrabold tracking-tight text-black sm:text-xs">
-                        DIGIVA
+                  {/* TEXT CONTENT */}
+                  <div className="col-span-7 py-2">
+
+                    <span className="mb-4 inline-block font-mono text-[8px] uppercase tracking-[0.15em] text-muted sm:text-[10px]">
+                      01 / Selected Spaces
+                    </span>
+
+                    <h2 className="font-headline text-lg font-semibold leading-[1.15] tracking-[-0.04em] text-primary sm:text-2xl md:text-[2rem]">
+                      Spatial Harmony &amp; Modern Objects.
+                    </h2>
+
+                    <p className="mt-3 max-w-[230px] text-[9px] leading-[1.8] text-muted sm:text-xs">
+                      Eksplorasi ruang dan arsitektur melalui pendekatan desain yang minimalis, berkarakter, dan fungsional.
+                    </p>
+
+                    <div className="mt-5 inline-flex items-center gap-2 border-b border-primary pb-1">
+                      <span className="text-[8px] font-semibold uppercase tracking-[0.12em] text-primary sm:text-[9px]">
+                        Explore Collection
+                      </span>
+                      <span className="material-symbols-outlined text-xs text-primary">
+                        arrow_outward
                       </span>
                     </div>
-                    <div className="flex items-center gap-2 sm:gap-4">
-                      <span className="h-1 w-7 rounded-full bg-black/60 sm:w-10" />
-                      <span className="h-1 w-7 rounded-full bg-black/20 sm:w-10" />
-                      <span className="h-1 w-7 rounded-full bg-black/20 sm:w-10" />
-                    </div>
                   </div>
 
-                  {/* MINI WEBSITE HERO */}
-                  <div className="grid grid-cols-[1fr_0.85fr] items-center gap-3 py-7 sm:gap-5 sm:py-9">
-                    <div>
-                      <div className="mb-3 h-2 w-12 rounded-full bg-accent sm:w-16" />
-                      <div className="space-y-2">
-                        <div className="h-4 w-full rounded-sm bg-black sm:h-5" />
-                        <div className="h-4 w-[85%] rounded-sm bg-black sm:h-5" />
-                        <div className="h-4 w-[65%] rounded-sm bg-accent sm:h-5" />
-                      </div>
-                      <div className="mt-3 h-1.5 w-[90%] rounded-full bg-black/20" />
-                      <div className="mt-1.5 h-1.5 w-[70%] rounded-full bg-black/20" />
-                      <div className="mt-4 h-7 w-20 rounded-full bg-black sm:h-8 sm:w-24" />
-                    </div>
-
-                    {/* ABSTRACT WEBSITE VISUAL */}
-                    <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-2xl bg-[#DADBD1]">
-                      <div className="absolute -right-5 -top-5 h-24 w-24 rounded-full bg-accent sm:h-32 sm:w-32" />
-                      <div className="absolute bottom-0 left-0 h-1/2 w-full bg-[#252525]" />
-                      <div className="relative z-10 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/50 bg-white/80 shadow-lg sm:h-20 sm:w-20">
-                        <span className="text-4xl font-black text-primary sm:text-5xl">
-                          D
-                        </span>
-                      </div>
-                    </div>
+                  {/* IMAGE */}
+                  <div className="relative col-span-5 aspect-[4/5] overflow-hidden bg-bg-main">
+                    <img
+                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmKS5H7mn0X2Wy3NQN0RhRYpVmlR47fRT3jHZaBlochBZHzLWugv7eRqG6OSa709YoGCfwbcNTS6y-PCKSaaVTBkFcRtWTs0PWPfaUolK6ah108ZKk7ZYeBSjPyRAbffQTTusNukpmm_KEgGm7WVUtcs2AYvv8_Z6qqZIAxyx_F15z0kGdsIzf8iPpKioKjLXxGQJ5J96W8rCc1rRqMXZCIWyFbh9Bj5LyzdrKKLap"
+                      alt="Inspirasi visual desain interior ARKANA"
+                      className="h-full w-full object-cover grayscale-[35%] transition-transform duration-700 hover:scale-105"
+                    />
                   </div>
+                </div>
 
-                  {/* MINI WEBSITE FOOTER */}
-                  <div className="flex items-center justify-between border-t border-black/10 pt-3">
-                    <div className="h-1.5 w-16 rounded-full bg-black/30" />
-                    <div className="flex gap-1.5">
-                      <span className="h-1.5 w-1.5 rounded-full bg-black/30" />
-                      <span className="h-1.5 w-1.5 rounded-full bg-black/30" />
-                      <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                    </div>
+                {/* PREVIEW FOOTER */}
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-4">
+
+                  <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-muted sm:text-[9px]">
+                    Digital Experience
+                  </span>
+
+                  <div className="flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 bg-accent" />
+                    <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-primary sm:text-[9px]">
+                      Design / Develop / Deliver
+                    </span>
                   </div>
                 </div>
               </div>
-
-              {/* LAPTOP BASE */}
-              <div className="relative mx-auto h-4 w-[108%] -translate-x-[4%] rounded-b-[50%] bg-gradient-to-b from-[#BFC0BA] via-[#85867F] to-[#555650] shadow-xl sm:h-5">
-                <div className="absolute left-1/2 top-0 h-1 w-20 -translate-x-1/2 rounded-b-lg bg-[#686963] sm:w-28" />
-              </div>
-
-              {/* LAPTOP SHADOW */}
-              <div className="mx-auto mt-3 h-5 w-[85%] rounded-full bg-black/15 blur-xl" />
             </div>
 
-            
-
-            
-            
+            {/* BOTTOM CORNER MARKER */}
+            <div className="absolute -bottom-8 right-0 hidden items-center gap-3 sm:flex">
+              <span className="h-px w-10 bg-border-subtle" />
+              <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted">
+                AHONKA / 2026
+              </span>
+            </div>
           </div>
         </div>
 
-        
+        {/* BOTTOM EDITORIAL LINE */}
+        <div className="mt-20 hidden items-center justify-between border-t border-border-subtle pt-5 lg:flex">
+          <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-muted">
+            Digital Solutions for Better Business
+          </span>
+
+          <Link href="/layanan" className="group inline-flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.15em] text-muted transition-colors hover:text-primary">
+  Explore Our Services
+  <span className="material-symbols-outlined text-sm transition-transform group-hover:translate-y-1">
+    arrow_downward
+  </span>
+</Link>
+        </div>
+
       </div>
     </section>
   );

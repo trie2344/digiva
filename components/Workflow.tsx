@@ -1,90 +1,104 @@
 
-export default function Workflow() {
-  const steps = [
-    {
-      number: "01",
-      icon: "forum",
-      title: "Konsultasi & Brief",
-      description:
-        "Diskusi kebutuhan bisnis, target audiens, referensi desain, serta penyusunan struktur halaman dan penawaran resmi.",
-      style: "bg-accent text-primary",
-    },
-    {
-      number: "02",
-      icon: "draw",
-      title: "UI/UX & Wireframe",
-      description:
-        "Perancangan tata letak visual modern berorientasi konversi beserta review dan revisi terarah hingga desain disetujui.",
-      style: "bg-bg-main border border-border-subtle text-primary",
-    },
-    {
-      number: "03",
-      icon: "terminal",
-      title: "Development & Integrasi",
-      description:
-        "Pengembangan kode responsif, pengisian konten, konfigurasi SEO on-page, serta integrasi WhatsApp, Analytics, atau Payment Gateway.",
-      style: "bg-bg-main border border-border-subtle text-primary",
-    },
-    {
-      number: "04",
-      icon: "rocket_launch",
-      title: "QA Testing & Go-Live",
-      description:
-        "Uji kecepatan dan kompatibilitas perangkat, peluncuran ke domain utama, sesi pelatihan admin, serta garansi teknis 30 hari.",
-      style: "bg-primary text-accent",
-    },
-  ];
+const steps = [
+  {
+    number: "01",
+    title: "Konsultasi & Perencanaan",
+    description:
+      "Kami memulai dengan memahami model bisnis, target pengunjung, keunggulan layanan, kebutuhan fitur kunci, serta acuan gaya visual yang Anda kehendaki.",
+    label: "Tahap 1: Klarifikasi Kebutuhan",
+  },
+  {
+    number: "02",
+    title: "Desain & Konsep",
+    description:
+      "Kami menyusun kerangka wireframe dan rancangan tampilan menyeluruh sesuai palet brand. Anda dapat mereview dan memberi masukan sebelum kode dikerjakan.",
+    label: "Tahap 2: Persetujuan Visual",
+  },
+  {
+    number: "03",
+    title: "Pengembangan Website",
+    description:
+      "Desain diwujudkan menjadi situs fungsional berperforma tinggi, dipadukan dengan konfigurasi server, tata letak teks, konten foto, serta integrasi formulir.",
+    label: "Tahap 3: Konstruksi Sistem",
+  },
+  {
+    number: "04",
+    title: "Pengujian & Peluncuran",
+    description:
+      "Uji ketat pada responsivitas layar, kecepatan buka, dan fungsi tautan. Setelah peluncuran resmi, Anda menerima panduan penggunaan mandiri yang praktis.",
+    label: "Tahap 4: Serah Terima & Live",
+  },
+];
 
+export default function Workflow() {
   return (
     <section
-      className="w-full py-20 lg:py-28 bg-bg-main border-t border-border-subtle relative"
-      id="proses-kerja"
+      id="proses-pengerjaan"
+      className="w-full border-y border-border-subtle bg-surface py-20 sm:py-24 lg:py-28"
     >
-      <div className="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-tablet xl:px-margin">
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-border-subtle text-primary font-semibold text-xs mb-3 shadow-xs">
-            <span className="material-symbols-outlined text-[16px]">
-              account_tree
-            </span>
-            Alur Pengerjaan Terstruktur
+      <div className="mx-auto w-full max-w-[1440px] px-gutter-mobile md:px-margin-tablet lg:px-margin">
+
+        {/* SECTION HEADER - TWO COLUMNS */}
+        <div className="grid grid-cols-1 gap-8 border-b border-border-subtle pb-10 sm:pb-12 lg:grid-cols-2 lg:items-end lg:gap-16 lg:pb-14">
+
+          {/* LEFT COLUMN */}
+          <div>
+            <p className="relative mb-6 inline-flex px-3 py-2 font-label text-[10px] font-bold uppercase tracking-[0.2em] text-muted sm:text-xs">
+              <span className="absolute right-0 top-0 h-3 w-3 border-r border-t border-accent/50" />
+              <span className="absolute bottom-0 left-0 h-3 w-3 border-b border-l border-accent/50" />
+              Proses Pengerjaan
+            </p>
+
+            <h2 className="font-headline text-3xl font-bold leading-[1.12] tracking-tight text-primary sm:text-4xl lg:text-5xl">
+              Dari Ide hingga Website Siap Diluncurkan.
+            </h2>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl text-primary font-extrabold tracking-tight">
-            4 Langkah Mudah Menuju Website Impian Anda
-          </h2>
-
-          <p className="mt-3 text-sm sm:text-base text-muted leading-relaxed">
-            Proses kerja transparan dengan milestone jelas di setiap tahap
-            agar Anda selalu mengetahui progres proyek secara real-time.
-          </p>
+          {/* RIGHT COLUMN */}
+          <div className="max-w-2xl lg:justify-self-end">
+            <p className="text-sm leading-[1.9] text-muted sm:text-base lg:text-[17px]">
+              Kami menerapkan alur kerja yang terstruktur dan terukur agar
+              setiap tahap berjalan jelas, transparan, serta selaras dengan
+              ekspektasi hasil yang Anda targetkan.
+            </p>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+        {/* PROCESS STEPS */}
+        <div className="grid grid-cols-1 gap-4 pt-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
           {steps.map((step) => (
-            <div
+            <article
               key={step.number}
-              className="p-6 rounded-2xl bg-surface border border-border-subtle shadow-sm relative group hover:border-primary/40 transition-all"
+              className="group flex min-h-[340px] flex-col justify-between border border-border-subtle bg-bg-main p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary sm:p-7 lg:min-h-[370px] lg:p-8"
             >
-              <div className="flex items-center justify-between mb-6">
-                <span
-                  className={`w-10 h-10 rounded-xl ${step.style} font-black text-sm flex items-center justify-center shadow-xs`}
-                >
-                  {step.number}
-                </span>
+              <div>
+                {/* NUMBER */}
+                <div className="mb-9 flex items-center justify-between border-b border-border-subtle pb-5">
+                  <span className="font-label text-4xl leading-none tracking-tight text-primary sm:text-5xl">
+                    {step.number}
+                  </span>
 
-                <span className="material-symbols-outlined text-muted group-hover:text-primary transition-colors">
-                  {step.icon}
-                </span>
+                  <span className="h-2.5 w-2.5 bg-accent transition-transform duration-300 group-hover:rotate-45" />
+                </div>
+
+                {/* TITLE */}
+                <h3 className="font-headline text-xl font-semibold leading-snug text-primary sm:text-2xl">
+                  {step.title}
+                </h3>
+
+                {/* DESCRIPTION */}
+                <p className="mt-4 text-sm leading-[1.9] text-muted">
+                  {step.description}
+                </p>
               </div>
 
-              <h3 className="text-base font-bold text-primary mb-2">
-                {step.title}
-              </h3>
-
-              <p className="text-xs sm:text-sm text-muted leading-relaxed">
-                {step.description}
-              </p>
-            </div>
+              {/* STEP LABEL */}
+              <div className="mt-9 border-t border-border-subtle pt-5">
+                <span className="font-label text-[9px] font-bold uppercase leading-relaxed tracking-wider text-secondary sm:text-[10px]">
+                  {step.label}
+                </span>
+              </div>
+            </article>
           ))}
         </div>
       </div>

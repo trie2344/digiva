@@ -3,74 +3,83 @@ export default function CTABanner() {
   return (
     <section
       id="cta-banner"
-      className="relative w-full overflow-hidden bg-surface py-20 lg:py-28"
+      className="w-full border-t border-border-subtle/40 bg-surface py-20 md:py-28"
     >
-      <div className="relative z-10 mx-auto max-w-[1280px] px-margin-mobile md:px-margin-tablet xl:px-margin">
-        <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-dark-surface p-8 shadow-2xl md:p-16">
-          {/* Decorative Accent ambient light */}
-          <div className="pointer-events-none absolute -right-20 -bottom-20 h-96 w-96 rounded-full bg-accent/15 blur-[100px]" />
-          <div className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-white/5 blur-[80px]" />
+      <div className="mx-auto w-full max-w-[1440px] px-gutter-mobile md:px-margin-tablet lg:px-margin">
+        <div className="relative overflow-hidden border border-white/10 bg-dark-surface px-7 py-12 sm:px-12 sm:py-16 lg:px-16 lg:py-20">
+          {/* Decorative Grid */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-[0.08]"
+            style={{
+              backgroundImage:
+                "linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)",
+              backgroundSize: "48px 48px",
+            }}
+          />
+
+          <div className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-accent/10 blur-[100px]" />
 
           <div className="relative z-10 max-w-3xl">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-bold text-accent">
-              <span className="h-2 w-2 animate-ping rounded-full bg-accent" />
-              Siap Mengakselerasi Bisnis Anda?
+            <div className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+              Mari Mulai Proyek Anda
             </div>
 
-            <h2 className="text-2xl leading-tight font-black tracking-tight text-dark-text sm:text-3xl lg:text-4xl">
-              Ubah Pengunjung Website Menjadi Pelanggan Loyal Sekarang
+            <h2 className="font-headline text-3xl font-semibold leading-tight tracking-tight text-dark-text sm:text-4xl lg:text-5xl">
+              Punya Ide untuk Website Bisnis Anda?
+              <span className="text-accent">
+                {" "}
+                Mari Wujudkan Bersama.
+              </span>
             </h2>
 
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-dark-text/80 sm:text-base">
-              Diskusikan visi, kendala, atau proyek website bisnis Anda bersama
-              konsultan senior DIGIVA. Kami siap memberikan masukan strategi
-              &amp; estimasi biaya transparan tanpa komitmen awal.
+            <p className="mt-5 max-w-2xl text-sm leading-relaxed text-dark-text/75 sm:text-base">
+              Ceritakan kebutuhan dan tujuan bisnis Anda. Kami siap berdiskusi
+              untuk menemukan solusi website yang tepat, terarah, dan sesuai
+              dengan kebutuhan proyek Anda.
             </p>
 
-            <div className="mt-8 flex flex-col items-center gap-space-md sm:flex-row">
+            <div className="mt-9 flex flex-col gap-5 sm:flex-row sm:items-center">
               <a
-                className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-8 py-4 text-sm font-black text-primary shadow-lg transition-all hover:-translate-y-0.5 hover:bg-accent-hover sm:w-auto sm:text-base"
-                href="https://wa.me/6281234567890?text=Halo%20DIGIVA,%20saya%20ingin%20jadwalkan%20sesi%20konsultasi%20gratis%20website."
-                rel="noopener noreferrer"
+                href="https://wa.me/6287759375123?text=Halo%20AHONKA,%20saya%20ingin%20berkonsultasi%20tentang%20website."
                 target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex min-h-14 items-center justify-center gap-3 bg-accent px-7 py-4 text-sm font-bold text-primary transition-colors hover:bg-accent-hover sm:text-base"
               >
-                <span className="material-symbols-outlined text-[22px]">
-                  forum
-                </span>
-                <span>Mulai Konsultasi Gratis Sekarang</span>
-                <span className="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1">
+                Konsultasikan Proyek Anda
+
+                <span className="material-symbols-outlined text-xl transition-transform group-hover:translate-x-1">
                   arrow_forward
                 </span>
               </a>
 
-              <div className="flex items-center gap-2 text-xs font-semibold text-dark-text/80 sm:text-sm">
-                <span className="material-symbols-outlined text-[20px] text-accent">
-                  bolt
-                </span>
-                <span>Respon Cepat Tim Teknis &lt; 15 Menit</span>
-              </div>
+              <span className="text-xs leading-relaxed text-dark-text/60 sm:text-sm">
+                Diskusikan ide, kebutuhan, dan ruang lingkup proyek Anda.
+              </span>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-6 border-t border-white/10 pt-8 text-xs text-dark-text/75">
-              <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-[16px] text-accent">
-                  verified_user
+            <div className="mt-10 border-t border-white/15 pt-6">
+              <div className="flex flex-wrap gap-x-8 gap-y-3 text-xs text-dark-text/70">
+                <span className="flex items-center gap-2">
+                  <span className="material-symbols-outlined text-base text-accent">
+                    check_circle
+                  </span>
+                  Desain Sesuai Kebutuhan
                 </span>
-                <span>Garansi 30 Hari Bebas Bug</span>
-              </div>
 
-              <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-[16px] text-accent">
-                  handshake
+                <span className="flex items-center gap-2">
+                  <span className="material-symbols-outlined text-base text-accent">
+                    check_circle
+                  </span>
+                  Responsif di Berbagai Perangkat
                 </span>
-                <span>Perjanjian Kerjasama (SLA) Resmi</span>
-              </div>
 
-              <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-[16px] text-accent">
-                  receipt_long
+                <span className="flex items-center gap-2">
+                  <span className="material-symbols-outlined text-base text-accent">
+                    check_circle
+                  </span>
+                  Komunikasi Langsung
                 </span>
-                <span>Faktur Pajak &amp; Invoice Bisnis</span>
               </div>
             </div>
           </div>

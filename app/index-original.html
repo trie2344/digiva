@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DIGIVA — Digital Solution Studio | Jasa Pembuatan Website Profesional</title>
+  <meta name="description" content="DIGIVA membantu UMKM, startup, dan korporasi menghadirkan eksistensi digital kelas dunia. Desain bespoke, kecepatan instan, dan arsitektur berorientasi konversi penjualan." />
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "bg-main": "#F5F5F0",
+            surface: "#f9faf0",
+            primary: "#000000",
+            "text-main": "#20211D",
+            muted: "#74766E",
+            "border-subtle": "#E2E3DB",
+            "dark-surface": "#232420",
+            "dark-surface-pure": "#171717",
+            "dark-text": "#F5F5F0",
+            accent: "#C4F000",
+            "accent-hover": "#b2da00",
+            "on-primary-container": "#858383",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-highest": "#e2e3d9",
+            error: "#ba1a1a",
+            "primary-container": "#1c1b1b",
+            "secondary-container": "#c4f000",
+            "on-background": "#1a1c17",
+            "surface-container": "#eeefe5",
+            "primary-fixed-dim": "#c8c6c5",
+            "surface-tint": "#5f5e5e",
+            "primary-fixed": "#e5e2e1",
+            secondary: "#526600",
+            "inverse-on-surface": "#f1f1e8",
+            "on-primary-fixed-variant": "#474746",
+            "on-primary": "#ffffff",
+            "on-secondary-container": "#566a00",
+            "tertiary-container": "#1b1c18",
+            "surface-dim": "#dadbd1",
+            "on-primary-fixed": "#1c1b1b",
+            "inverse-primary": "#c8c6c5",
+            "tertiary-fixed": "#e4e3dc",
+            background: "#f9faf0",
+            "on-secondary-fixed-variant": "#3d4d00",
+            "error-container": "#ffdad6",
+            "on-surface": "#1a1c17",
+            "secondary-fixed": "#c7f30a",
+            "on-secondary": "#ffffff",
+            "outline-variant": "#c4c7c7",
+            "on-error-container": "#93000a",
+            "surface-container-high": "#e8e9df",
+            "inverse-surface": "#2f312b",
+            "on-secondary-fixed": "#171e00",
+            "surface-container-low": "#f4f4ea",
+            "on-tertiary-fixed-variant": "#464742",
+            outline: "#747878",
+            "secondary-fixed-dim": "#aed500",
+            "on-tertiary-fixed": "#1b1c18",
+            "surface-bright": "#f9faf0",
+            tertiary: "#000000",
+            "surface-variant": "#e2e3d9",
+            "on-tertiary": "#ffffff",
+            "on-error": "#ffffff",
+            "on-tertiary-container": "#84847f",
+            "tertiary-fixed-dim": "#c7c7c0",
+            "on-surface-variant": "#444748",
+          },
+          borderRadius: {
+            DEFAULT: "0.125rem",
+            lg: "0.25rem",
+            xl: "0.5rem",
+            "2xl": "1rem",
+            "3xl": "1.5rem",
+            full: "9999px",
+          },
+          spacing: {
+            gutter: "1.5rem",
+            "margin-mobile": "1.25rem",
+            "space-sm": "0.5rem",
+            margin: "4rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-xl": "2.5rem",
+            "gutter-mobile": "1rem",
+            "space-lg": "1.5rem",
+            "margin-tablet": "2rem",
+          },
+          fontFamily: {
+            sans: ["Plus Jakarta Sans", "sans-serif"],
+            headline: ["Plus Jakarta Sans", "sans-serif"],
+            display: ["Plus Jakarta Sans", "sans-serif"],
+            body: ["Inter", "sans-serif"],
+            label: ["Plus Jakarta Sans", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        background-color: #F5F5F0;
+        color: #20211D;
+        overflow-x: hidden;
+      }
+      body {
+        overscroll-behavior: none;
+      }
+      section[id] {
+        scroll-margin-top: 5.5rem;
+      }
+    }
+
+    /* Subtle architectural grid background */
+    .bg-grid-pattern {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(32, 33, 29, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(32, 33, 29, 0.04) 1px, transparent 1px);
+    }
+
+    /* Floating animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes floatDelayed {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(6px); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+    .animate-float-delayed {
+      animation: floatDelayed 5s ease-in-out 1.2s infinite;
+    }
+
+    /* Scroll reveal transitions */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F5F5F0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C8C9C1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9E9F96;
+    }
+
+    /* Details/Summary smooth indicator */
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+  </style>
+</head>
+
+<body class="bg-bg-main font-sans text-text-main antialiased selection:bg-accent selection:text-primary">
+
+  <!-- HEADER BAR -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 bg-surface/85 backdrop-blur-xl border-b border-border-subtle/80 transition-all duration-300">
+    <div class="h-20 max-w-[1280px] mx-auto px-margin-mobile md:px-margin-tablet xl:px-margin flex items-center justify-between gap-space-md">
+      <!-- Brand Logo and Identity -->
+      <a class="flex items-center gap-3 group focus:outline-none" href="#">
+        <div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-accent font-black text-base shadow-sm group-hover:scale-105 transition-transform">
+          D
+        </div>
+        <div class="flex flex-col justify-center">
+          <span class="text-lg md:text-xl text-primary font-extrabold tracking-tight leading-none">DIGIVA</span>
+          <span class="text-[10px] md:text-xs text-muted tracking-wider uppercase leading-none mt-1 font-semibold">Digital Solution</span>
+        </div>
+      </a>
+
+      <!-- Center Navigation Links (Desktop) -->
+      <nav id="desktop-nav" class="hidden lg:flex items-center gap-1 bg-bg-main/70 p-1.5 rounded-xl border border-border-subtle/70">
+        <a class="nav-link px-3.5 py-2 transition-all bg-surface text-primary font-bold rounded-lg text-sm shadow-xs" data-target="layanan" href="#layanan">Layanan</a>
+        <a class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-muted hover:text-primary hover:bg-surface/60 transition-all" data-target="keunggulan" href="#keunggulan">Keunggulan</a>
+        <a class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-muted hover:text-primary hover:bg-surface/60 transition-all" data-target="portofolio" href="#portofolio">Portofolio</a>
+        <a class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-muted hover:text-primary hover:bg-surface/60 transition-all" data-target="proses-kerja" href="#proses-kerja">Proses Kerja</a>
+        <a class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-muted hover:text-primary hover:bg-surface/60 transition-all" data-target="paket-harga" href="#paket-harga">Paket Harga</a>
+        <a class="nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-muted hover:text-primary hover:bg-surface/60 transition-all" data-target="kontak" href="#kontak">Kontak</a>
+      </nav>
+
+      <!-- Right CTA & Mobile Menu Button -->
+      <div class="flex items-center gap-2.5">
+        <a class="inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-xl bg-accent text-primary font-bold text-xs sm:text-sm hover:bg-accent-hover shadow-sm hover:shadow transition-all active:scale-95" href="#kontak">
+          <span>Konsultasi Gratis</span>
+          <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+        </a>
+        <button id="mobile-menu-btn" aria-label="Buka Menu Navigasi" class="lg:hidden w-10 h-10 rounded-xl bg-bg-main border border-border-subtle flex items-center justify-center text-primary hover:bg-surface transition-colors">
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-[22px]">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-surface border-b border-border-subtle px-margin-mobile pb-5 pt-2 shadow-lg">
+      <nav class="flex flex-col gap-1.5">
+        <a class="mobile-nav-link px-4 py-2.5 rounded-xl text-sm font-semibold text-text-main hover:bg-bg-main hover:text-primary transition-colors" href="#layanan">Layanan</a>
+        <a class="mobile-nav-link px-4 py-2.5 rounded-xl text-sm font-semibold text-text-main hover:bg-bg-main hover:text-primary transition-colors" href="#keunggulan">Keunggulan</a>
+        <a class="mobile-nav-link px-4 py-2.5 rounded-xl text-sm font-semibold text-text-main hover:bg-bg-main hover:text-primary transition-colors" href="#portofolio">Portofolio</a>
+        <a class="mobile-nav-link px-4 py-2.5 rounded-xl text-sm font-semibold text-text-main hover:bg-bg-main hover:text-primary transition-colors" href="#proses-kerja">Proses Kerja</a>
+        <a class="mobile-nav-link px-4 py-2.5 rounded-xl text-sm font-semibold text-text-main hover:bg-bg-main hover:text-primary transition-colors" href="#paket-harga">Paket Harga</a>
+        <a class="mobile-nav-link px-4 py-2.5 rounded-xl text-sm font-semibold text-text-main hover:bg-bg-main hover:text-primary transition-colors" href="#faq">FAQ</a>
+        <a class="mobile-nav-link px-4 py-2.5 rounded-xl text-sm font-semibold text-text-main hover:bg-bg-main hover:text-primary transition-colors" href="#kontak">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="w-full pt-20 bg-bg-main">
+    <div class="flex flex-col w-full">
+
+      <!-- HERO SECTION -->
+      <section class="relative w-full pt-12 pb-20 lg:pt-20 lg:pb-32 overflow-hidden bg-grid-pattern">
+        <!-- Ambient subtle glows -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[420px] bg-accent/20 rounded-full blur-[130px] pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-bg-main to-transparent pointer-events-none"></div>
+
+        <div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-tablet xl:px-margin relative z-10">
+          <!-- Top Tagline Pill -->
+          <div class="flex items-center justify-center mb-6 reveal is-visible">
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-surface/95 backdrop-blur-sm border border-border-subtle shadow-sm">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-accent border border-primary/30"></span>
+              </span>
+              <span class="text-xs md:text-sm font-semibold text-text-main">Partner Digital Terpercaya untuk Pertumbuhan Bisnis Anda</span>
+            </div>
+          </div>
+
+          <!-- Main Headline -->
+          <div class="text-center max-w-4xl mx-auto flex flex-col items-center reveal is-visible">
+            <h1 class="text-3xl sm:text-4xl lg:text-6xl text-primary font-extrabold tracking-tight leading-[1.14]">
+              Wujudkan Website Profesional yang Menghasilkan
+              <span class="inline-block relative px-3 py-0.5 mx-1 bg-accent text-primary rounded-xl shadow-sm -rotate-1 hover:rotate-0 transition-transform duration-300">Pertumbuhan Nyata</span>
+              bagi Bisnis Anda
+            </h1>
+            <p class="mt-6 text-base sm:text-lg text-muted max-w-2xl leading-relaxed">
+              DIGIVA membantu UMKM, startup, dan korporasi menghadirkan eksistensi digital kelas dunia. Desain bespoke, kecepatan instan, dan arsitektur berorientasi konversi penjualan.
+            </p>
+
+            <!-- CTA Button Cluster -->
+            <div class="mt-9 flex flex-col sm:flex-row items-center gap-3.5 w-full sm:w-auto">
+              <a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-accent text-primary font-bold text-sm sm:text-base hover:bg-accent-hover shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all group" href="https://wa.me/6287759375123?text=Halo%20DIGIVA,%20saya%20ingin%20konsultasi%20pembuatan%20website%20bisnis." rel="noopener noreferrer" target="_blank">
+                <span class="material-symbols-outlined text-[20px]">chat</span>
+                <span>Konsultasi Gratis via WhatsApp</span>
+                <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+              </a>
+              <a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-surface border border-border-subtle text-primary font-semibold text-sm sm:text-base hover:bg-white hover:border-primary/30 hover:-translate-y-0.5 transition-all shadow-sm" href="#paket-harga">
+                <span class="material-symbols-outlined text-[20px] text-muted">layers</span>
+                <span>Eksplor Portofolio &amp; Paket</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Browser Preview Canvas -->
+          <div class="mt-16 relative mx-auto max-w-5xl reveal">
+            <!-- Floating Google PageSpeed Badge -->
+            <div class="animate-float-slow absolute -top-5 left-3 sm:left-6 md:left-10 z-20 flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-surface/95 backdrop-blur-md border border-border-subtle shadow-lg">
+              <div class="w-10 h-10 rounded-full bg-accent flex items-center justify-center text-primary font-black text-sm shadow-inner border border-primary/10">
+                99
+              </div>
+              <div class="flex flex-col">
+                <span class="text-xs font-extrabold text-primary">PageSpeed Score</span>
+                <span class="text-[11px] text-muted font-medium">SEO &amp; Performance Ready</span>
+              </div>
+            </div>
+
+            <!-- Floating Lead Increase Stat Badge -->
+            <div class="animate-float-delayed absolute -bottom-6 right-3 sm:right-6 md:right-8 z-20 flex items-center gap-3 px-4 py-3 rounded-2xl bg-surface/95 backdrop-blur-md border border-border-subtle shadow-lg">
+              <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-accent shadow-sm">
+                <span class="material-symbols-outlined text-[20px]">trending_up</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="text-lg font-black text-primary leading-none">+210%</span>
+                <span class="text-[11px] text-muted font-medium mt-1">Average Conversion Lift</span>
+              </div>
+            </div>
+
+            <!-- Mockup Laptop Frame -->
+            <div class="rounded-3xl bg-surface border border-border-subtle p-2.5 md:p-3.5 shadow-xl">
+              <div class="rounded-2xl bg-bg-main overflow-hidden border border-border-subtle">
+                <!-- Browser Header Strip -->
+                <div class="h-10 px-4 bg-surface flex items-center justify-between border-b border-border-subtle">
+                  <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-[#E57373] inline-block"></span>
+                    <span class="w-3 h-3 rounded-full bg-[#FFD54F] inline-block"></span>
+                    <span class="w-3 h-3 rounded-full bg-accent inline-block border border-primary/20"></span>
+                  </div>
+                  <div class="flex items-center gap-2 px-4 sm:px-8 py-1 rounded-lg bg-bg-main border border-border-subtle text-muted text-[11px] font-mono">
+                    <span class="material-symbols-outlined text-[13px] text-primary">lock</span>
+                    <span>https://yourcompany.com</span>
+                  </div>
+                  <div class="flex items-center gap-2 text-muted">
+                    <span class="material-symbols-outlined text-[16px]">refresh</span>
+                  </div>
+                </div>
+
+                <!-- Browser Viewport Content Showcase -->
+                <div class="relative w-full aspect-[16/9] md:aspect-[21/10] overflow-hidden bg-bg-main">
+                  <img class="w-full h-full object-cover object-top" alt="Futuristic clean enterprise SaaS landing page screen design" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtPFwNsvWl_chRIdD92jOZFV7KFSppxlThcDrnl54DJt8mRH0p3BGuRdj_yV_oOrAnB8KtR4Tt2AB2uVbRlWHIVsI0vly-JsGroEwSV72s6wfe1vH_uUvKedA3Q0o5tgakkH8cBBjzSTAfV8Tzl6SG1o4wiOWIV7HdtVIZ-0m464lEF1dAaOiRmlKOupjSrLigMxTUTXtK5dnbn9GZ79qM9e9Z1iil-1cLw1DNA3-OdiNMftGZf24y" />
+                  <!-- Glass overlay inside browser -->
+                  <div class="hidden sm:block absolute bottom-4 left-4 md:w-80 rounded-2xl bg-surface/95 border border-border-subtle backdrop-blur-md p-4 shadow-lg">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-xs font-extrabold text-primary">Live Visitor Pulse</span>
+                      <span class="text-[11px] text-primary bg-accent px-2.5 py-0.5 rounded-md font-bold">Active</span>
+                    </div>
+                    <svg class="w-full h-10 text-primary" preserveAspectRatio="none" viewBox="0 0 100 25">
+                      <defs>
+                        <linearGradient id="pulseGrad" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#C4F000" stop-opacity="0.45"/>
+                          <stop offset="100%" stop-color="#C4F000" stop-opacity="0"/>
+                        </linearGradient>
+                      </defs>
+                      <path d="M0 20 Q 20 5, 40 18 T 70 8 T 100 4 L 100 25 L 0 25 Z" fill="url(#pulseGrad)"></path>
+                      <path d="M0 20 Q 20 5, 40 18 T 70 8 T 100 4" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+                    </svg>
+                    <div class="flex justify-between items-center mt-2 text-muted text-xs">
+                      <span>Load Time: <strong class="text-primary">0.4s</strong></span>
+                      <span class="text-primary font-extrabold">1,842 Online</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social Proof Metrics Strip -->
+          <div class="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-gutter reveal">
+            <div class="flex flex-col items-center text-center p-6 rounded-2xl bg-surface border border-border-subtle shadow-sm hover:border-primary/40 hover:-translate-y-1 transition-all">
+              <span class="text-3xl lg:text-5xl text-primary font-black leading-none">150+</span>
+              <span class="mt-2.5 text-sm font-bold text-primary">Proyek Website Sukses</span>
+              <span class="text-xs text-muted mt-0.5">Dari UMKM hingga Korporasi</span>
+            </div>
+            <div class="flex flex-col items-center text-center p-6 rounded-2xl bg-surface border border-border-subtle shadow-sm hover:border-primary/40 hover:-translate-y-1 transition-all">
+              <span class="text-3xl lg:text-5xl text-primary font-black leading-none">99.8%</span>
+              <span class="mt-2.5 text-sm font-bold text-primary">Kepuasan Klien</span>
+              <span class="text-xs text-muted mt-0.5">Berdasarkan survei review proyek</span>
+            </div>
+            <div class="flex flex-col items-center text-center p-6 rounded-2xl bg-surface border border-border-subtle shadow-sm hover:border-primary/40 hover:-translate-y-1 transition-all">
+              <span class="text-3xl lg:text-5xl text-primary font-black leading-none">2.5x</span>
+              <span class="mt-2.5 text-sm font-bold text-primary">Rata-rata Konversi</span>
+              <span class="text-xs text-muted mt-0.5">Peningkatan lead &amp; transaksi</span>
+            </div>
+            <div class="flex flex-col items-center text-center p-6 rounded-2xl bg-surface border border-border-subtle shadow-sm hover:border-primary/40 hover:-translate-y-1 transition-all">
+              <span class="text-3xl lg:text-5xl text-primary font-black leading-none">14 Hari</span>
+              <span class="mt-2.5 text-sm font-bold text-primary">Pengerjaan Terjadwal</span>
+              <span class="text-xs text-muted mt-0.5">SLA tegas &amp; transparan</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLIENT TRUST LOGO MARQUEE -->
+      <section class="w-full py-12 bg-surface border-y border-border-subtle">
+        <div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-tablet xl:px-margin flex flex-col items-center reveal">
+          <p class="text-xs uppercase tracking-widest text-muted text-center mb-8 font-semibold">
+            Dipercaya oleh lebih dari 150+ Pelaku Bisnis, Brand Ternama, dan Instansi di Indonesia
+          </p>
+          <div class="w-full grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-6 items-center justify-items-center">
+            <div class="flex items-center gap-2 opacity-75 hover:opacity-100 transition-opacity cursor-default">
+              <span class="material-symbols-outlined text-primary text-[28px]">apartment</span>
+              <span class="text-lg text-primary font-bold tracking-tighter">NEXUS<span class="text-muted font-normal">ID</span></span>
+            </div>
+            <div class="flex items-center gap-2 opacity-75 hover:opacity-100 transition-opacity cursor-default">
+              <span class="material-symbols-outlined text-primary text-[28px]">local_shipping</span>
+              <span class="text-lg text-primary font-bold tracking-tighter">LOGIXPRESS</span>
+            </div>
+            <div class="flex items-center gap-2 opacity-75 hover:opacity-100 transition-opacity cursor-default">
+              <span class="material-symbols-outlined text-primary text-[28px]">coffee</span>
+              <span class="text-lg text-primary font-bold tracking-tighter">SENJA<span class="text-muted font-normal">ROAST</span></span>
+            </div>
+            <div class="flex items-center gap-2 opacity-75 hover:opacity-100 transition-opacity cursor-default">
+              <span class="material-symbols-outlined text-primary text-[28px]">gavel</span>
+              <span class="text-lg text-primary font-bold tracking-tighter">ADVOCATS</span>
+            </div>
+            <div class="flex items-center gap-2 opacity-75 hover:opacity-100 transition-opacity cursor-default">
+              <span class="material-symbols-outlined text-primary text-[28px]">account_balance</span>
+              <span class="text-lg text-primary font-bold tracking-tighter">VANTAGE</span>
+            </div>
+            <div class="flex items-center gap-2 opacity-75 hover:opacity-100 transition-opacity cursor-default">
+              <span class="material-symbols-outlined text-primary text-[28px]">shopping_bag</span>
+              <span class="text-lg text-primary font-bold tracking-tighter">MODASTORE</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6 CORE SERVICES -->
+      <section class="w-full py-20 lg:py-28 relative bg-surface" id="layanan">
+        <div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-tablet xl:px-margin">
+          <!-- Section Header -->
+          <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 reveal">
+            <div class="max-w-xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bg-main border border-border-subtle text-primary font-semibold text-xs mb-3 shadow-xs">
+                <span class="material-symbols-outlined text-[16px] text-primary">widgets</span>
+                Solusi Menyeluruh
+              </div>
+              <h2 class="text-2xl sm:text-3xl lg:text-4xl text-primary font-extrabold tracking-tight">
+                Layanan Pengembangan Web Terintegrasi
+              </h2>
+              <p class="mt-3 text-sm sm:text-base text-muted leading-relaxed">
+                Setiap bisnis memiliki keunikan. Kami menyediakan spektrum solusi mulai dari website instan WordPress hingga arsitektur custom berskala enterprise.
+              </p>
+            </div>
+            <a class="inline-flex items-center gap-2 text-sm font-bold text-primary hover:underline transition-colors group" href="#kontak">
+              <span>Kebutuhan khusus di luar paket?</span>
+              <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </a>
+          </div>
+
+          <!-- Services Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter reveal">
+            <!-- Service 1 -->
+            <div class="flex flex-col justify-between p-space-lg rounded-2xl bg-bg-main border border-border-subtle shadow-sm hover:shadow-md hover:border-primary/40 hover:-translate-y-1.5 transition-all duration-300 group">
+              <div>
+                <div class="w-12 h-12 rounded-xl bg-surface border border-border-subtle flex items-center justify-center text-primary mb-6 group-hover:bg-accent group-hover:border-primary/20 transition-colors">
+                  <span class="material-symbols-outlined text-[26px]">palette</span>
+                </div>
+                <div class="flex items-center gap-2 mb-3">
+                  <span class="px-2.5 py-0.5 rounded-md bg-surface border border-border-subtle text-muted font-semibold text-xs">UI/UX &amp; Branding</span>
+                </div>
+                <h3 class="text-lg font-bold text-primary mb-3">
+                  Professional Website Design
+                </h3>
+                <p class="text-xs sm:text-sm text-muted mb-6 leading-relaxed">
+                  Desain visual berkelas dunia yang diriset khusus sesuai profil target audiens brand Anda. Estetika modern, hierarki informatif, dan kenyamanan pengguna maksimal.
+                </p>
+                <ul class="flex flex-col gap-2.5 text-xs text-muted mb-6">
+                  <li class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-[16px]">check_circle</span>
+                    <span>Figma Prototype &amp; Design System</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-[16px]">check_circle</span>
+                    <span>User Journey Mapping &amp; Wireframe</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-[16px]">check_circle</span>
+                    <span>Revisi Terarah hingga Approval</span>
+                  </li>
+                </ul>
+              </div>
+              <a class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-primary group-hover:text-black transition-colors pt-4 border-t border-border-subtle" href="#kontak">
+                <span>Pelajari Layanan</span>
+                <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+              </a>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="flex flex-col justify-between p-space-lg rounded-2xl bg-bg-main border border-border-subtle shadow-sm hover:shadow-md hover:border-primary/40 hover:-translate-y-1.5 transition-all duration-300 group">
+              <div>
+                <div class="w-12 h-12 rounded-xl bg-surface border border-border-subtle flex items-center justify-center text-primary mb-6 group-hover:bg-accent group-hover:border-primary/20 transition-colors">
+                  <span class="material-symbols-outlined text-[26px]">dashboard_customize</span>
+                </div>
+                <div class="flex items-center gap-2 mb-3">
+                  <span class="px-2.5 py-0.5 rounded-md bg-surface border border-border-subtle text-muted font-semibold text-xs">CMS &amp; Flexible</span>
+                </div>
+                <h3 class="text-lg font-bold text-primary mb-3">
+                  WordPress &amp; Elementor Dev
+                </h3>
+                <p class="text-xs sm:text-sm text-muted mb-6 leading-relaxed">
+                  Solusi ideal bagi perusahaan yang menginginkan kemudahan update konten mandiri secara visual (drag-and-drop) tanpa ketergantungan programmer terus-menerus.
+                </p>
+                <ul class="flex flex-col gap-2.5 text-xs text-muted mb-6">
+                  <li class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-[16px]">check_circle</span>
+                    <span>Elementor Pro License Included</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-[16px]">check_circle</span>
+                    <span>Pelatihan Admin CMS 1-on-1</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-[16px]">check_circle</span>
+                    <span>Konfigurasi Keamanan &amp; Anti-Spam</span>
+                  </li>
+                </ul>
+              </div>
+              <a class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-primary group-hover:text-black transition-colors pt-4 border-t border-border-subtle" href="#kontak">
+                <span>Pelajari Layanan</span>
+                <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+              </a>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="flex flex-col justify-between p-space-lg rounded-2xl bg-bg-main border border-border-subtle shadow-sm hover:shadow-md hover:border-primary/40 hover:-translate-y-1.5 transition-all duration-300 group">
+              <div>
+                <div class="w-12 h-12 rounded-xl bg-surface border border-border-subtle flex items-center justify-center text-primary mb-6 group-hover:bg-accent group-hover:border-primary/20 transition-colors">
+                  <span class="material-symbols-outlined text-[26px]">code</span>
+                </div>
+                <div class="flex items-center gap-2 mb-3">
+                  <span class="px-2.5 py-0.5 rounded-md bg-surface border border-border-subtle text-muted font-semibold text-xs">Next.js / Laravel</span>
+                </div>
+                <h3 class="text-lg font-bold text-primary mb-3">
+                  Custom Web Development
+                </h3>
+                <p class="text-xs sm:text-sm text-muted mb-6 leading-relaxed">
+                  Pengembangan website dan aplikasi berbasis web dengan arsitektur skalabel modern. Sangat pas untuk alur bisnis rumit, integrasi API, database spesifik, dan SaaS.
+                </p>
+                <ul class="flex flex-col gap-2.5 text-xs text-muted mb-6">
+                  <li class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-[16px]">check_circle</span>
+                    <span>Clean Code &amp; Skalabilitas Enterprise</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-[16px]">check_circle</span>
+                    <span>Integrasi RESTful API &amp; 3rd Party</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-[16px]">check_circle</span>
+                    <span>Keamanan Data &amp; Role Management</span>
+                  </li>
+                </ul>
+              </div>
+              <a class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-primary group-hover:text-black transition-colors pt-4 border-t border-border-subtle" href="#kontak">
+                <span>Pelajari Layanan</span>
+                <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+              </a>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="flex flex-col justify-between p-space-lg rounded-2xl bg-bg-main border border-border-subtle shadow-sm hover:shadow-md hover:border-primary/40 hover:-translate-y-1.5 transition-all duration-300 group">
+              <div>
+                <div class="w-12 h-12 rounded-xl bg-surface border border-border-subtle flex items-center justify-center text-primary mb-6 group-hover:bg-accent group-hover:border-primary/20 transition-colors">
+                  <span class="material-symbols-outlined text-[26px]">bolt</span>
+                </div>
+                <div class="flex items-center gap-2 mb-3">
+                  <span class="px-2.5 py-0.5 rounded-md bg-surface border border-border-subtle text-muted font-semibold text-xs">High Conversion</span>
+                </div>
+                <h3 class="text-lg font-bold text-primary mb-3">
+                  Landing Page Konversi Tinggi
+                </h3>
+                <p class="text-xs sm:text-sm text-muted mb-6 leading-relaxed">
+                  Dirancang khusus untuk kampanye iklan Google Ads, TikTok Ads, dan Meta Ads. Copywriting persuasif, loading di bawah 1.5 detik, dan form yang meminimalisir churn.
+                </p>
+                <ul class="flex flex-col gap-2.5 text-xs text-muted mb-6">
+                  <li class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-[16px]">check_circle</span>
+                    <span>Optimasi A/B Test Friendly</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-[16px]">check_circle</span>
+                    <span>Direct WhatsApp Lead Routing</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-[16px]">check_circle</span>
+                    <span>Tracking Pixel &amp; Google Analytics 4</span>
+                  </li>
+                </ul>
+              </div>
+              <a class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-primary group-hover:text-black transition-colors pt-4 border-t border-border-subtle" href="#kontak">
+                <span>Pelajari Layanan</span>
+                <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+              </a>
+            </div>
+
+            <!-- Service 5 -->
+            <div class="flex flex-col justify-between p-space-lg rounded-2xl bg-bg-main border border-border-subtle shadow-sm hover:shadow-md hover:border-primary/40 hover:-translate-y-1.5 transition-all duration-300 group">
+              <div>
+                <div class="w-12 h-12 rounded-xl bg-surface border border-border-subtle flex items-center justify-center text-primary mb-6 group-hover:bg-accent group-hover:border-primary/20 transition-colors">
+                  <span class="material-symbols-outlined text-[26px]">storefront</span>
+                </div>
+                <div class="flex items-center gap-2 mb-3">
+                  <span class="px-2.5 py-0.5 rounded-md bg-surface border border-border-subtle text-muted font-semibold text-xs">Payment &amp; Courier Ready</span>
+                </div>
+                <h3 class="text-lg font-bold text-primary mb-3">
+                  E-Commerce Storefront
+                </h3>
+                <p class="text-xs sm:text-sm text-muted mb-6 leading-relaxed">
+                  Toko online mandiri yang terhubung otomatis dengan sistem pembayaran Indonesia (QRIS, VA Bank, GoPay) serta kurir pengiriman terlengkap dengan ongkir otomatis.
+                </p>
+                <ul class="flex flex-col gap-2.5 text-xs text-muted mb-6">
+                  <li class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-[16px]">check_circle</span>
+                    <span>Midtrans / Xendit / Tripay Integration</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-[16px]">check_circle</span>
+                    <span>Hitung Ongkir JNE, J&amp;T, SiCepat Otomatis</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-[16px]">check_circle</span>
+                    <span>Manajemen Stok &amp; Notifikasi WhatsApp</span>
+                  </li>
+                </ul>
+              </div>
+              <a class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-primary group-hover:text-black transition-colors pt-4 border-t border-border-subtle" href="#kontak">
+                <span>Pelajari Layanan</span>
+                <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+              </a>
+            </div>
+
+            <!-- Service 6 -->
+            <div class="flex flex-col justify-between p-space-lg rounded-2xl bg-bg-main border border-border-subtle shadow-sm hover:shadow-md hover:border-primary/40 hover:-translate-y-1.5 transition-all duration-300 group">
+              <div>
+                <div class="w-12 h-12 rounded-xl bg-surface border border-border-subtle flex items-center justify-center text-primary mb-6 group-hover:bg-accent group-hover:border-primary/20 transition-colors">
+                  <span class="material-symbols-outlined text-[26px]">autorenew</span>
+                </div>
+                <div class="flex items-center gap-2 mb-3">
+                  <span class="px-2.5 py-0.5 rounded-md bg-surface border border-border-subtle text-muted font-semibold text-xs">Revamp &amp; Speed Boost</span>
+                </div>
+                <h3 class="text-lg font-bold text-primary mb-3">
+                  Website Redesign &amp; Revamp
+                </h3>
+                <p class="text-xs sm:text-sm text-muted mb-6 leading-relaxed">
+                  Website Anda terasa lambat, kuno, dan sepi pelanggan? Kami audit menyeluruh dan rombak total menjadi website modern yang kredibel dan siap bersaing di era digital.
+                </p>
+                <ul class="flex flex-col gap-2.5 text-xs text-muted mb-6">
+                  <li class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-[16px]">check_circle</span>
+                    <span>Audit UX &amp; Rekomendasi Konversi</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-[16px]">check_circle</span>
+                    <span>Pemulihan Kecepatan Skor 90+</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary text-[16px]">check_circle</span>
+                    <span>Migrasi Konten Aman Tanpa Hilang SEO</span>
+                  </li>
+                </ul>
+              </div>
+              <a class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-primary group-hover:text-black transition-colors pt-4 border-t border-border-subtle" href="#kontak">
+                <span>Pelajari Layanan</span>
+                <span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VALUE PROPOSITION / MENGAPA MEMILIH DIGIVA -->
+      <section class="w-full py-20 lg:py-28 bg-bg-main border-y border-border-subtle relative" id="keunggulan">
+        <div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-tablet xl:px-margin">
+          <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-border-subtle text-primary font-semibold text-xs mb-3 shadow-xs">
+              <span class="material-symbols-outlined text-[16px]">verified</span>
+              Keunggulan DIGIVA
+            </div>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl text-primary font-extrabold tracking-tight">
+              Mengapa Bisnis Berkembang<br class="hidden sm:inline" /> Memilih DIGIVA?
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-muted leading-relaxed">
+              Bukan sekadar website cantik di layar laptop Anda, tetapi solusi bisnis yang menghasilkan leads, penjualan, dan reputasi terpercaya.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter reveal">
+            <!-- Pillar 1 -->
+            <div class="p-6 rounded-2xl bg-surface border border-border-subtle flex flex-col justify-between shadow-sm hover:shadow-md hover:border-primary/40 hover:-translate-y-1 transition-all group">
+              <div>
+                <div class="w-12 h-12 rounded-xl bg-bg-main border border-border-subtle flex items-center justify-center text-primary mb-6 group-hover:bg-accent transition-colors">
+                  <span class="material-symbols-outlined text-[26px]">query_stats</span>
+                </div>
+                <span class="text-xs text-muted font-mono tracking-widest uppercase font-bold">01 / KONVERSI</span>
+                <h3 class="text-lg font-bold text-primary mt-2 mb-3">
+                  High Conversion Architecture
+                </h3>
+                <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                  Setiap elemen, tombol, dan alur teks dirancang berdasarkan psikologi pembeli. Kami memandu pengunjung Anda menuju tindakan transaksi nyata.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-border-subtle flex items-center gap-2 text-primary text-xs font-semibold">
+                <span class="material-symbols-outlined text-[16px]">done</span>
+                <span>Optimalisasi CRO &amp; CTA</span>
+              </div>
+            </div>
+
+            <!-- Pillar 2 -->
+            <div class="p-6 rounded-2xl bg-surface border border-border-subtle flex flex-col justify-between shadow-sm hover:shadow-md hover:border-primary/40 hover:-translate-y-1 transition-all group">
+              <div>
+                <div class="w-12 h-12 rounded-xl bg-bg-main border border-border-subtle flex items-center justify-center text-primary mb-6 group-hover:bg-accent transition-colors">
+                  <span class="material-symbols-outlined text-[26px]">speed</span>
+                </div>
+                <span class="text-xs text-muted font-mono tracking-widest uppercase font-bold">02 / PERFORMA</span>
+                <h3 class="text-lg font-bold text-primary mt-2 mb-3">
+                  Lightning Fast &amp; SEO Ready
+                </h3>
+                <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                  Struktur kode ultra-bersih dengan kompresi cerdas. Website Anda memuat dalam hitungan detik dan mudah ditemukan di halaman pertama Google.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-border-subtle flex items-center gap-2 text-primary text-xs font-semibold">
+                <span class="material-symbols-outlined text-[16px]">done</span>
+                <span>Skor Google PageSpeed 90+</span>
+              </div>
+            </div>
+
+            <!-- Pillar 3 -->
+            <div class="p-6 rounded-2xl bg-surface border border-border-subtle flex flex-col justify-between shadow-sm hover:shadow-md hover:border-primary/40 hover:-translate-y-1 transition-all group">
+              <div>
+                <div class="w-12 h-12 rounded-xl bg-bg-main border border-border-subtle flex items-center justify-center text-primary mb-6 group-hover:bg-accent transition-colors">
+                  <span class="material-symbols-outlined text-[26px]">devices</span>
+                </div>
+                <span class="text-xs text-muted font-mono tracking-widest uppercase font-bold">03 / RESPONSIF</span>
+                <h3 class="text-lg font-bold text-primary mt-2 mb-3">
+                  100% Mobile Responsive
+                </h3>
+                <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                  Lebih dari 80% calon pembeli mengakses melalui smartphone. Desain kami menjamin navigasi mulus dan tampilan visual presisi di semua resolusi.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-border-subtle flex items-center gap-2 text-primary text-xs font-semibold">
+                <span class="material-symbols-outlined text-[16px]">done</span>
+                <span>Tested di 20+ Dimensi Device</span>
+              </div>
+            </div>
+
+            <!-- Pillar 4 -->
+            <div class="p-6 rounded-2xl bg-surface border border-border-subtle flex flex-col justify-between shadow-sm hover:shadow-md hover:border-primary/40 hover:-translate-y-1 transition-all group">
+              <div>
+                <div class="w-12 h-12 rounded-xl bg-bg-main border border-border-subtle flex items-center justify-center text-primary mb-6 group-hover:bg-accent transition-colors">
+                  <span class="material-symbols-outlined text-[26px]">support_agent</span>
+                </div>
+                <span class="text-xs text-muted font-mono tracking-widest uppercase font-bold">04 / SUPPORT</span>
+                <h3 class="text-lg font-bold text-primary mt-2 mb-3">
+                  Garansi &amp; Edukasi Penuh
+                </h3>
+                <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                  Kami tidak meninggalkan Anda setelah peluncuran. Dapatkan video tutorial cara kelola web, pendampingan teknis harian, dan garansi bug gratis.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-border-subtle flex items-center gap-2 text-primary text-xs font-semibold">
+                <span class="material-symbols-outlined text-[16px]">done</span>
+                <span>30 Hari Dukungan Teknis Penuh</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURED PORTFOLIO SHOWCASE -->
+      <section class="w-full py-20 lg:py-28 relative bg-surface" id="portofolio">
+        <div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-tablet xl:px-margin">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6 reveal">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bg-main border border-border-subtle text-primary font-semibold text-xs mb-3 shadow-xs">
+                <span class="material-symbols-outlined text-[16px]">rocket_launch</span>
+                Karya Pilihan Kami
+              </div>
+              <h2 class="text-2xl sm:text-3xl lg:text-4xl text-primary font-extrabold tracking-tight">
+                Studi Kasus &amp; Hasil Nyata
+              </h2>
+              <p class="mt-2 text-sm sm:text-base text-muted max-w-xl leading-relaxed">
+                Lihat bagaimana kami merevolusi website brand lokal Indonesia dari sekadar tampilan menjadi mesin pencetak pertumbuhan bisnis.
+              </p>
+            </div>
+
+            <!-- Interactive Filter Pill Tabs -->
+            <div id="portfolio-filters" class="flex flex-wrap items-center gap-2">
+              <button data-filter="all" class="filter-btn px-4 py-2 rounded-xl bg-primary text-dark-text font-bold text-xs sm:text-sm shadow-sm transition-all">Semua</button>
+              <button data-filter="corporate" class="filter-btn px-4 py-2 rounded-xl bg-bg-main border border-border-subtle text-muted hover:text-primary hover:bg-surface font-semibold text-xs sm:text-sm transition-all">Corporate</button>
+              <button data-filter="ecommerce" class="filter-btn px-4 py-2 rounded-xl bg-bg-main border border-border-subtle text-muted hover:text-primary hover:bg-surface font-semibold text-xs sm:text-sm transition-all">E-Commerce</button>
+              <button data-filter="landing" class="filter-btn px-4 py-2 rounded-xl bg-bg-main border border-border-subtle text-muted hover:text-primary hover:bg-surface font-semibold text-xs sm:text-sm transition-all">Landing Page</button>
+              <button data-filter="custom" class="filter-btn px-4 py-2 rounded-xl bg-bg-main border border-border-subtle text-muted hover:text-primary hover:bg-surface font-semibold text-xs sm:text-sm transition-all">Custom Web</button>
+            </div>
+          </div>
+
+          <!-- Case Studies Grid -->
+          <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter reveal">
+            <!-- Case 1 -->
+            <div data-category="corporate" class="portfolio-item rounded-2xl overflow-hidden bg-bg-main border border-border-subtle shadow-sm hover:shadow-lg hover:border-primary/40 transition-all duration-300 group">
+              <div class="relative w-full aspect-[16/10] overflow-hidden bg-bg-main">
+                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Modern corporate law firm website showcasing dark sleek aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfn7XKYlfKqNVyyMiT-kOHz1tB4ULRgECzqMCkZlRJ61dzB8WaQHK-MTOUfQhxexJame06Iy5HiJ00ymcaGSR0qlWpgNRX2KNMp8Q9jAYbhMkV7Q057VCaFBJ8lnJf2xe2-fZ7hiXPEtZV79fkpqNeRWbtiDxdeCyPCKioIEwSUz7wnFQb3gpsUFvSr_ZGkAlEbTBdQT-pzJwNTiusErUDbrU6RWn1QO1aWSOm2v0" />
+                <div class="absolute top-4 left-4 px-3 py-1 rounded-lg bg-surface/95 backdrop-blur-md text-xs font-bold text-primary shadow-sm">
+                  Corporate &amp; Legal
+                </div>
+                <div class="absolute bottom-4 right-4 px-3 py-1.5 rounded-xl bg-accent text-primary font-bold text-xs shadow-md flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px]">trending_up</span>
+                  <span>+180% Inbound Leads</span>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="text-lg font-bold text-primary mb-2 group-hover:text-black transition-colors">
+                  Nirwana Partners Law Office — Modern Corporate Revamp
+                </h3>
+                <p class="text-xs sm:text-sm text-muted mb-4 leading-relaxed">
+                  Pembaruan menyeluruh sistem profil firma hukum terkemuka di Jakarta. Dilengkapi modul konsultasi jadwal terintegrasi dan optimasi SEO kata kunci legal.
+                </p>
+                <div class="flex items-center justify-between pt-4 border-t border-border-subtle">
+                  <span class="text-xs text-muted font-mono">Tech: Next.js • Tailwind • Vercel</span>
+                  <a class="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-primary hover:underline" href="#kontak">
+                    <span>Lihat Studi Kasus</span>
+                    <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Case 2 -->
+            <div data-category="ecommerce" class="portfolio-item rounded-2xl overflow-hidden bg-bg-main border border-border-subtle shadow-sm hover:shadow-lg hover:border-primary/40 transition-all duration-300 group">
+              <div class="relative w-full aspect-[16/10] overflow-hidden bg-bg-main">
+                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="High converting artisan coffee e-commerce store" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqKJE3Y8MQWY4tl-X48gPHcmuUR8zwTfoDklYpxfcWF5xN1wiGhN9X268oh5j0unMnZN7kaz9cgswc7yJgJWYfhe6ucX2MbQVokFdynzGh8XRoDjlxCpXXOFs0i2xSacdfcjS7-So6OAHBkopLfQUWY3y5k7fHJz9cvbKONiZaRT21Ixpd3nkeovDipGZldUTtYdPFeeNpjIRcGQkUrzjteJgTvUqfKXiJGDUKP60" />
+                <div class="absolute top-4 left-4 px-3 py-1 rounded-lg bg-surface/95 backdrop-blur-md text-xs font-bold text-primary shadow-sm">
+                  E-Commerce Storefront
+                </div>
+                <div class="absolute bottom-4 right-4 px-3 py-1.5 rounded-xl bg-accent text-primary font-bold text-xs shadow-md flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px]">payments</span>
+                  <span>+240% GMV Bulanan</span>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="text-lg font-bold text-primary mb-2 group-hover:text-black transition-colors">
+                  Arunika Coffee Roastery — Direct-to-Consumer Store
+                </h3>
+                <p class="text-xs sm:text-sm text-muted mb-4 leading-relaxed">
+                  Membangun website e-commerce dengan integrasi payment gateway QRIS otomatis dan kalkulasi tarif kurir instan se-Indonesia untuk brand kopi artisan.
+                </p>
+                <div class="flex items-center justify-between pt-4 border-t border-border-subtle">
+                  <span class="text-xs text-muted font-mono">Tech: WooCommerce • Midtrans • RajaOngkir</span>
+                  <a class="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-primary hover:underline" href="#kontak">
+                    <span>Lihat Studi Kasus</span>
+                    <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Case 3 -->
+            <div data-category="landing" class="portfolio-item rounded-2xl overflow-hidden bg-bg-main border border-border-subtle shadow-sm hover:shadow-lg hover:border-primary/40 transition-all duration-300 group">
+              <div class="relative w-full aspect-[16/10] overflow-hidden bg-bg-main">
+                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="High converting tech software landing page" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlHCCwMVke7qfczPra76Np5gamw7DSp_8m9ypmgZ_dB1QbA5KmDjEPMnhb_nXwc2eLi64WiOAvRefzfVpzSQrVuJ-usJnsfGnR5jBciAOrGlD0ZYsyayDrdsozCKREfbIqCPip-0NWjNKmLLaE-8SVaYePkODaxiYvOyHZW9iC6Ejb8l-wnh7WgUKdoxXp73Psqf-wS_ps73nO2mljm3rADYFAEEPRKinHwTFSCYg" />
+                <div class="absolute top-4 left-4 px-3 py-1 rounded-lg bg-surface/95 backdrop-blur-md text-xs font-bold text-primary shadow-sm">
+                  Landing Page Ads
+                </div>
+                <div class="absolute bottom-4 right-4 px-3 py-1.5 rounded-xl bg-accent text-primary font-bold text-xs shadow-md flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px]">speed</span>
+                  <span>0.8s Speed Index</span>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="text-lg font-bold text-primary mb-2 group-hover:text-black transition-colors">
+                  OmniCloud SaaS — High Impact Ad Campaign Page
+                </h3>
+                <p class="text-xs sm:text-sm text-muted mb-4 leading-relaxed">
+                  Landing page bertarget tinggi untuk kampanye Google Search Ads dengan fokus konversi pendaftaran free trial bagi platform manajemen cloud di Asia Tenggara.
+                </p>
+                <div class="flex items-center justify-between pt-4 border-t border-border-subtle">
+                  <span class="text-xs text-muted font-mono">Tech: Astro • Tailwind • GA4 Pixel</span>
+                  <a class="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-primary hover:underline" href="#kontak">
+                    <span>Lihat Studi Kasus</span>
+                    <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Case 4 -->
+            <div data-category="custom" class="portfolio-item rounded-2xl overflow-hidden bg-bg-main border border-border-subtle shadow-sm hover:shadow-lg hover:border-primary/40 transition-all duration-300 group">
+              <div class="relative w-full aspect-[16/10] overflow-hidden bg-bg-main">
+                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Clean logistics dashboard portal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMZ8AIpOhE24QD3ux_s3f-KpvKB0VGCf3Mig1PKr7dGbt-2nUEkCu_5exnYIa2xMJBPMyvaXuX5wqJDvAaTy5BbSMrCdW86CTgbuDStxVLRLRhIr4jAe9nqY4ZmWOjkfgyib8pDmXhrEM-wOkQhYtkClTQewJ4XS5wq0Js4Zy5-9tJXU2VxSYMBE6sO4ox4Das4SuO7yn0doGUZ2liH17dGLsc-zhOcF5xrTL79yo" />
+                <div class="absolute top-4 left-4 px-3 py-1 rounded-lg bg-surface/95 backdrop-blur-md text-xs font-bold text-primary shadow-sm">
+                  Custom Web Application
+                </div>
+                <div class="absolute bottom-4 right-4 px-3 py-1.5 rounded-xl bg-surface text-primary border border-border-subtle font-bold text-xs shadow-md flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px] text-primary">schedule</span>
+                  <span>99.9% Uptime</span>
+                </div>
+              </div>
+              <div class="p-6">
+                <h3 class="text-lg font-bold text-primary mb-2 group-hover:text-black transition-colors">
+                  TraxiLogistix — B2B Fleet Management Portal
+                </h3>
+                <p class="text-xs sm:text-sm text-muted mb-4 leading-relaxed">
+                  Pengembangan platform custom tracking armada truk dan kalkulasi biaya operasional terpusat dengan integrasi GPS hardware realtime dan multi-user access.
+                </p>
+                <div class="flex items-center justify-between pt-4 border-t border-border-subtle">
+                  <span class="text-xs text-muted font-mono">Tech: Laravel 11 • React • PostgreSQL</span>
+                  <a class="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-primary hover:underline" href="#kontak">
+                    <span>Lihat Studi Kasus</span>
+                    <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WORKFLOW / 4 LANGKAH PROSES KERJA -->
+      <section class="w-full py-20 lg:py-28 bg-bg-main border-t border-border-subtle relative" id="proses-kerja">
+        <div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-tablet xl:px-margin">
+          <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-border-subtle text-primary font-semibold text-xs mb-3 shadow-xs">
+              <span class="material-symbols-outlined text-[16px]">account_tree</span>
+              Alur Pengerjaan Terstruktur
+            </div>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl text-primary font-extrabold tracking-tight">
+              4 Langkah Mudah Menuju Website Impian Anda
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-muted leading-relaxed">
+              Proses kerja transparan dengan milestone jelas di setiap tahap agar Anda selalu mengetahui progres proyek secara real-time.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter reveal">
+            <div class="p-6 rounded-2xl bg-surface border border-border-subtle shadow-sm relative group hover:border-primary/40 transition-all">
+              <div class="flex items-center justify-between mb-6">
+                <span class="w-10 h-10 rounded-xl bg-accent text-primary font-black text-sm flex items-center justify-center shadow-xs">01</span>
+                <span class="material-symbols-outlined text-muted group-hover:text-primary transition-colors">forum</span>
+              </div>
+              <h3 class="text-base font-bold text-primary mb-2">Konsultasi &amp; Brief</h3>
+              <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                Diskusi kebutuhan bisnis, target audiens, referensi desain, serta penyusunan struktur halaman dan penawaran resmi.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-surface border border-border-subtle shadow-sm relative group hover:border-primary/40 transition-all">
+              <div class="flex items-center justify-between mb-6">
+                <span class="w-10 h-10 rounded-xl bg-bg-main border border-border-subtle text-primary font-black text-sm flex items-center justify-center group-hover:bg-accent transition-colors">02</span>
+                <span class="material-symbols-outlined text-muted group-hover:text-primary transition-colors">draw</span>
+              </div>
+              <h3 class="text-base font-bold text-primary mb-2">UI/UX &amp; Wireframe</h3>
+              <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                Perancangan tata letak visual modern berorientasi konversi beserta review dan revisi terarah hingga desain disetujui.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-surface border border-border-subtle shadow-sm relative group hover:border-primary/40 transition-all">
+              <div class="flex items-center justify-between mb-6">
+                <span class="w-10 h-10 rounded-xl bg-bg-main border border-border-subtle text-primary font-black text-sm flex items-center justify-center group-hover:bg-accent transition-colors">03</span>
+                <span class="material-symbols-outlined text-muted group-hover:text-primary transition-colors">terminal</span>
+              </div>
+              <h3 class="text-base font-bold text-primary mb-2">Development &amp; Integrasi</h3>
+              <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                Pengembangan kode responsif, pengisian konten, konfigurasi SEO on-page, serta integrasi WhatsApp, Analytics, atau Payment Gateway.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-surface border border-border-subtle shadow-sm relative group hover:border-primary/40 transition-all">
+              <div class="flex items-center justify-between mb-6">
+                <span class="w-10 h-10 rounded-xl bg-primary text-accent font-black text-sm flex items-center justify-center">04</span>
+                <span class="material-symbols-outlined text-muted group-hover:text-primary transition-colors">rocket_launch</span>
+              </div>
+              <h3 class="text-base font-bold text-primary mb-2">QA Testing &amp; Go-Live</h3>
+              <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                Uji kecepatan dan kompatibilitas perangkat, peluncuran ke domain utama, sesi pelatihan admin, serta garansi teknis 30 hari.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS & SOCIAL PROOF -->
+      <section class="w-full py-20 lg:py-28 bg-bg-main border-y border-border-subtle relative" id="testimoni">
+        <div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-tablet xl:px-margin">
+          <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-border-subtle text-primary font-semibold text-xs mb-3 shadow-xs">
+              <span class="material-symbols-outlined text-[16px]">reviews</span>
+              Kisah Sukses Klien
+            </div>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl text-primary font-extrabold tracking-tight">
+              Kata Pemilik Bisnis Tentang DIGIVA
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-muted leading-relaxed">
+              Kepuasan dan kemajuan bisnis Anda adalah tolok ukur kesuksesan utama studio kami.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter reveal">
+            <!-- Review 1 -->
+            <div class="p-8 rounded-2xl bg-surface border border-border-subtle flex flex-col justify-between shadow-sm hover:shadow-md hover:border-primary/30 transition-all">
+              <div>
+                <div class="flex items-center gap-1 text-primary mb-6">
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                </div>
+                <p class="text-sm sm:text-base text-text-main italic leading-relaxed mb-6">
+                  "Sebelum ke DIGIVA, website lama kami lambat dan tidak ada closing sama sekali. Setelah dirombak total, leads dari Google Search melonjak 3x lipat dalam waktu 2 bulan. Sangat komunikatif dan tepat waktu!"
+                </p>
+              </div>
+              <div class="flex items-center gap-3 pt-4 border-t border-border-subtle">
+                <div class="w-11 h-11 rounded-full bg-bg-main overflow-hidden shrink-0 border border-border-subtle">
+                  <img class="w-full h-full object-cover" alt="Portrait photo of an Indonesian male corporate executive" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAc8kcc6hHTOolis66Chbhp3KlE6Z-G8BSTWDJ5Ov0A2968CimacpOUklKYZEITbk1hViHZgdTo-VLx8uxT4kDVTnGRbQUPceiUx1_AlKOdy0hRe2RyiFwh3GJcfvOQnk6Z_rV0zEKZAoy1BjXRTABQQD0Nv94CDCx6jFrTjrjbbsU5UxgDhmvHM-EQvSKm8EUOiyFcFhIyAurXntjxxnQWQtimoNliGtVGMgbztmY" />
+                </div>
+                <div>
+                  <span class="text-sm font-bold text-primary block leading-tight">Hendro Prasetyo, S.H.</span>
+                  <span class="text-xs text-muted">Managing Partner — Jakarta</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="p-8 rounded-2xl bg-surface border border-border-subtle flex flex-col justify-between shadow-sm hover:shadow-md hover:border-primary/30 transition-all">
+              <div>
+                <div class="flex items-center gap-1 text-primary mb-6">
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                </div>
+                <p class="text-sm sm:text-base text-text-main italic leading-relaxed mb-6">
+                  "Fitur e-commerce yang dibuat DIGIVA sangat memudahkan pelanggan roastery kami belanja online. Integrasi QRIS dan kurir instan berjalan tanpa celah. Omzet digital kami naik drastis tanpa perlu marketplace pihak ketiga."
+                </p>
+              </div>
+              <div class="flex items-center gap-3 pt-4 border-t border-border-subtle">
+                <div class="w-11 h-11 rounded-full bg-bg-main overflow-hidden shrink-0 border border-border-subtle">
+                  <img class="w-full h-full object-cover" alt="Portrait photo of an Indonesian female creative entrepreneur" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFbOAgWEljr3PMwklnOhjZx5Cn_ZWjFb_jct0FZ1q6t6JLWLlx2qxuO2UuR_RgLLpCxCkEusQs9IPthCHTEKBb7djRJp2DzybEbU8dKdgavs3CY3Y4RNMB58_0-iNIbPB4lPaaniydxc7Kd50zXFMQoExrCwnoUzU8mA_gFNJjjAh9rhgvTEJpIUdfVSRAEhXbg_Y0nfiC5w8t7tiebs2ASKUaCHOgpVGzaDxTuNI" />
+                </div>
+                <div>
+                  <span class="text-sm font-bold text-primary block leading-tight">Clara Anggraini</span>
+                  <span class="text-xs text-muted">Co-Founder &amp; CEO — Bandung</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Review 3 -->
+            <div class="p-8 rounded-2xl bg-surface border border-border-subtle flex flex-col justify-between shadow-sm hover:shadow-md hover:border-primary/30 transition-all">
+              <div>
+                <div class="flex items-center gap-1 text-primary mb-6">
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+                </div>
+                <p class="text-sm sm:text-base text-text-main italic leading-relaxed mb-6">
+                  "Tim engineering DIGIVA sangat kompeten. Proyek custom portal tracking kami yang cukup rumit berhasil dieksekusi bersih dengan performa yang cepat dan dokumentasi kode yang sangat rapi."
+                </p>
+              </div>
+              <div class="flex items-center gap-3 pt-4 border-t border-border-subtle">
+                <div class="w-11 h-11 rounded-full bg-bg-main overflow-hidden shrink-0 border border-border-subtle">
+                  <img class="w-full h-full object-cover" alt="Portrait photo of a professional Asian tech founder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMiRgdwmIvH4qj-ARYpuXdGNdYICK3yXITHQyDAYKv2nDets9zU0Tno9FvOMRt-1Jbd5NJiLGHsC29rcE363RvAoz5rbj5OJcVLC6r_Fwuk8oQuwwYH_BUlpJzMBAXASxIkCdR4TFK5z2raQJGlWXB8IMcndYr_ArNsy8r9L_w4Nh5drtXYr6BK5JAMV0SA1EORxGo8TC7MJfch2S5vWvu8jCjpSzlc8j4HRiFlkM" />
+                </div>
+                <div>
+                  <span class="text-sm font-bold text-primary block leading-tight">Bramantyo Wicaksono</span>
+                  <span class="text-xs text-muted">CTO Traxi Group — Surabaya</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAKET HARGA TRANSPARAN & KOMPETITIF -->
+      <section class="w-full py-20 lg:py-28 relative bg-surface" id="paket-harga">
+        <div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-tablet xl:px-margin">
+          <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bg-main border border-border-subtle text-primary font-semibold text-xs mb-3 shadow-xs">
+              <span class="material-symbols-outlined text-[16px]">price_change</span>
+              Investasi Transparan
+            </div>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl text-primary font-extrabold tracking-tight">
+              Pilihan Paket Sesuai Skala Bisnis Anda
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-muted leading-relaxed">
+              Semua paket telah mencakup domain, cloud hosting berkecepatan tinggi, SSL gratis, dan desain responsif mobile.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter items-stretch reveal">
+            <!-- Tier 1: Starter Landing Page -->
+            <div class="flex flex-col justify-between p-8 rounded-3xl bg-bg-main/60 border border-border-subtle shadow-sm hover:border-primary/40 hover:bg-surface transition-all">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="px-3 py-1 rounded-full bg-surface border border-border-subtle text-muted font-bold text-xs">Landing Page</span>
+                  <span class="text-xs text-muted font-medium">UMKM &amp; Promo Iklan</span>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-bold text-primary">Starter Promo</h3>
+                <p class="mt-2 text-xs sm:text-sm text-muted">Solusi gesit dan efektif untuk kampanye iklan TikTok, Google, atau Instagram.</p>
+                <div class="my-6">
+                  <span class="text-xs text-muted block">Mulai dari</span>
+                  <div class="flex items-baseline gap-1 mt-1">
+                    <span class="text-sm font-semibold text-primary">Rp</span>
+                    <span class="text-3xl lg:text-4xl text-primary font-black tracking-tight">1.850.000</span>
+                  </div>
+                  <span class="text-xs text-muted font-medium mt-1 block">Sekali bayar, tanpa biaya langganan bulanan</span>
+                </div>
+                <div class="space-y-3 pt-6 border-t border-border-subtle text-xs sm:text-sm text-muted">
+                  <div class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+                    <span>1 Halaman Panjang Fokus Konversi (Up to 7 Seksi)</span>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+                    <span>Gratis Domain (.com) &amp; Hosting Cepat 1 Tahun</span>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+                    <span>Direct Tombol Call-to-Action WhatsApp</span>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+                    <span>Pemasangan Meta Pixel &amp; Google Tag Manager</span>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+                    <span>Estimasi Pengerjaan: 3 - 5 Hari Kerja</span>
+                  </div>
+                </div>
+              </div>
+              <a class="mt-8 w-full py-3.5 px-4 rounded-xl bg-surface border border-border-subtle hover:bg-primary hover:text-dark-text text-primary font-bold text-sm text-center transition-all" href="https://wa.me/6287759375123?text=Halo%20DIGIVA,%20saya%20tertarik%20dengan%20Paket%20Starter%20Promo." rel="noopener noreferrer" target="_blank">
+                Pilih Paket Starter
+              </a>
+            </div>
+
+            <!-- Tier 2: Business Professional (Featured) -->
+            <div class="flex flex-col justify-between p-8 rounded-3xl bg-surface border-2 border-primary shadow-xl relative lg:-mt-4 lg:mb-4">
+              <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap px-4 py-1 rounded-full bg-accent text-primary font-extrabold text-xs uppercase tracking-wider shadow-sm border border-primary/20">
+                Paling Populer &amp; Best Value
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-4 mt-2">
+                  <span class="px-3 py-1 rounded-full bg-bg-main text-primary font-bold text-xs">Company Profile</span>
+                  <span class="text-xs text-primary font-bold">Bisnis &amp; Corporate</span>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-black text-primary">Business Pro</h3>
+                <p class="mt-2 text-xs sm:text-sm text-muted">Fondasi kredibilitas komprehensif bagi perusahaan yang ingin membangun branding solid.</p>
+                <div class="my-6">
+                  <span class="text-xs text-muted block">Mulai dari</span>
+                  <div class="flex items-baseline gap-1 mt-1">
+                    <span class="text-sm font-semibold text-primary">Rp</span>
+                    <span class="text-3xl lg:text-4xl text-primary font-black tracking-tight">3.950.000</span>
+                  </div>
+                  <span class="text-xs font-bold text-primary mt-1.5 inline-block bg-accent/50 px-2.5 py-0.5 rounded-md">Pilihan utama 70% klien kami</span>
+                </div>
+                <div class="space-y-3 pt-6 border-t border-border-subtle text-xs sm:text-sm text-text-main">
+                  <div class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5 font-bold">check_circle</span>
+                    <span class="font-medium">Hingga 5 - 8 Halaman Navigasi Lengkap</span>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5 font-bold">check_circle</span>
+                    <span class="font-medium">Gratis Domain Bisnis &amp; Cloud Hosting Premium 1 Tahun</span>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5 font-bold">check_circle</span>
+                    <span class="font-medium">Email Perusahaan Resmi (nama@perusahaan.com)</span>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5 font-bold">check_circle</span>
+                    <span class="font-medium">CMS WordPress Elementor Pro (Kelola Mandiri)</span>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5 font-bold">check_circle</span>
+                    <span class="font-medium">Optimasi SEO Dasar &amp; Pendaftaran Google Search Console</span>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5 font-bold">check_circle</span>
+                    <span class="font-medium">Estimasi Pengerjaan: 7 - 10 Hari Kerja</span>
+                  </div>
+                </div>
+              </div>
+              <a class="mt-8 w-full py-4 px-4 rounded-xl bg-accent hover:bg-accent-hover text-primary font-extrabold text-sm sm:text-base text-center shadow-md hover:shadow-lg transition-all" href="https://wa.me/6287759375123?text=Halo%20DIGIVA,%20saya%20tertarik%20dengan%20Paket%20Business%20Pro." rel="noopener noreferrer" target="_blank">
+                Pilih Paket Business Pro
+              </a>
+            </div>
+
+            <!-- Tier 3: E-Commerce & Custom -->
+            <div class="flex flex-col justify-between p-8 rounded-3xl bg-bg-main/60 border border-border-subtle shadow-sm hover:border-primary/40 hover:bg-surface transition-all">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="px-3 py-1 rounded-full bg-surface border border-border-subtle text-muted font-bold text-xs">Enterprise</span>
+                  <span class="text-xs text-muted font-medium">Toko Online / Custom</span>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-bold text-primary">E-Commerce &amp; Scale</h3>
+                <p class="mt-2 text-xs sm:text-sm text-muted">Solusi lengkap penjualan produk langsung dengan sistem otomatis dan dashboard lengkap.</p>
+                <div class="my-6">
+                  <span class="text-xs text-muted block">Mulai dari</span>
+                  <div class="flex items-baseline gap-1 mt-1">
+                    <span class="text-sm font-semibold text-primary">Rp</span>
+                    <span class="text-3xl lg:text-4xl text-primary font-black tracking-tight">7.450.000</span>
+                  </div>
+                  <span class="text-xs text-muted font-medium mt-1 block">Kapasitas produk tak terbatas</span>
+                </div>
+                <div class="space-y-3 pt-6 border-t border-border-subtle text-xs sm:text-sm text-muted">
+                  <div class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+                    <span>Katalog Produk, Filter, Cart &amp; Checkout Mandiri</span>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+                    <span>Integrasi Payment Gateway Otomatis (QRIS / VA / CC)</span>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+                    <span>Kalkulasi Ongkir Otomatis Kurir Lokal se-Indonesia</span>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+                    <span>Notifikasi Otomatis Pesanan via WhatsApp</span>
+                  </div>
+                  <div class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+                    <span>Estimasi Pengerjaan: 14 - 21 Hari Kerja</span>
+                  </div>
+                </div>
+              </div>
+              <a class="mt-8 w-full py-3.5 px-4 rounded-xl bg-surface border border-border-subtle hover:bg-primary hover:text-dark-text text-primary font-bold text-sm text-center transition-all" href="https://wa.me/6287759375123?text=Halo%20DIGIVA,%20saya%20tertarik%20dengan%20Paket%20E-Commerce." rel="noopener noreferrer" target="_blank">
+                Pilih Paket E-Commerce
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DARK SECTION: CTA BANNER -->
+      <section class="w-full py-20 lg:py-28 relative overflow-hidden bg-surface" id="cta-banner">
+        <div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-tablet xl:px-margin relative z-10 reveal">
+          <div class="p-8 md:p-16 rounded-3xl bg-dark-surface border border-white/10 relative overflow-hidden shadow-2xl">
+            <!-- Decorative Accent ambient light -->
+            <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-accent/15 rounded-full blur-[100px] pointer-events-none"></div>
+            <div class="absolute -left-24 -top-24 w-72 h-72 bg-white/5 rounded-full blur-[80px] pointer-events-none"></div>
+
+            <div class="max-w-3xl relative z-10">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-accent font-bold text-xs mb-4">
+                <span class="w-2 h-2 rounded-full bg-accent animate-ping"></span>
+                Siap Mengakselerasi Bisnis Anda?
+              </div>
+              <h2 class="text-2xl sm:text-3xl lg:text-4xl text-dark-text font-black tracking-tight leading-tight">
+                Ubah Pengunjung Website Menjadi Pelanggan Loyal Sekarang
+              </h2>
+              <p class="mt-4 text-sm sm:text-base text-dark-text/80 max-w-2xl leading-relaxed">
+                Diskusikan visi, kendala, atau proyek website bisnis Anda bersama konsultan senior DIGIVA. Kami siap memberikan masukan strategi &amp; estimasi biaya transparan tanpa komitmen awal.
+              </p>
+
+              <!-- CTA Button -->
+              <div class="mt-8 flex flex-col sm:flex-row items-center gap-space-md">
+                <a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-accent text-primary font-black text-sm sm:text-base shadow-lg hover:bg-accent-hover hover:-translate-y-0.5 transition-all group" href="https://wa.me/6287759375123?text=Halo%20DIGIVA,%20saya%20ingin%20jadwalkan%20sesi%20konsultasi%20gratis%20website." rel="noopener noreferrer" target="_blank">
+                  <span class="material-symbols-outlined text-[22px]">forum</span>
+                  <span>Mulai Konsultasi Gratis Sekarang</span>
+                  <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </a>
+                <div class="flex items-center gap-2 text-dark-text/80 text-xs sm:text-sm font-semibold">
+                  <span class="material-symbols-outlined text-accent text-[20px]">bolt</span>
+                  <span>Respon Cepat Tim Teknis &lt; 15 Menit</span>
+                </div>
+              </div>
+
+              <div class="mt-8 pt-8 border-t border-white/10 flex flex-wrap items-center gap-6 text-dark-text/75 text-xs">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-accent text-[16px]">verified_user</span>
+                  <span>Garansi 30 Hari Bebas Bug</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-accent text-[16px]">handshake</span>
+                  <span>Perjanjian Kerjasama (SLA) Resmi</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-accent text-[16px]">receipt_long</span>
+                  <span>Faktur Pajak &amp; Invoice Bisnis</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ SECTION -->
+      <section class="w-full py-20 lg:py-28 relative border-t border-border-subtle bg-bg-main" id="faq">
+        <div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-tablet xl:px-margin">
+          <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border-subtle text-primary font-semibold text-xs mb-3 shadow-xs bg-surface">
+              <span class="material-symbols-outlined text-[16px] text-primary">help</span>
+              Pertanyaan Umum / FAQ
+            </div>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl text-primary font-extrabold tracking-tight">
+              Pertanyaan yang Sering Diajukan
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-muted leading-relaxed">
+              Temukan jawaban lengkap seputar alur pemesanan, teknis, garansi, dan sistem kelola website di DIGIVA.
+            </p>
+          </div>
+
+          <div class="max-w-4xl mx-auto space-y-4 reveal">
+            <details class="group rounded-2xl border border-border-subtle p-6 transition-all duration-300 open:border-primary/40 bg-surface shadow-sm" open>
+              <summary class="flex cursor-pointer items-center justify-between gap-4 text-base font-bold text-primary group-hover:text-black list-none">
+                <span>1. Berapa lama proses pembuatan website di DIGIVA?</span>
+                <span class="w-8 h-8 rounded-full bg-bg-main border border-border-subtle flex items-center justify-center shrink-0 text-muted transition-transform duration-300 group-open:rotate-180 group-open:bg-accent group-open:text-primary">
+                  <span class="material-symbols-outlined text-[20px]">expand_more</span>
+                </span>
+              </summary>
+              <p class="mt-4 text-xs sm:text-sm text-muted leading-relaxed border-t border-border-subtle/60 pt-4">
+                Waktu pengerjaan berkisar antara 3 hingga 14 hari kerja tergantung paket pilihan Anda. Paket Starter Promo memakan waktu 3-5 hari kerja, Business Pro sekitar 7-10 hari kerja, dan website kustom atau toko online e-commerce kompleks memerlukan waktu 14-21 hari kerja.
+              </p>
+            </details>
+
+            <details class="group rounded-2xl border border-border-subtle p-6 transition-all duration-300 open:border-primary/40 bg-surface shadow-sm">
+              <summary class="flex cursor-pointer items-center justify-between gap-4 text-base font-bold text-primary group-hover:text-black list-none">
+                <span>2. Apakah website sudah termasuk hosting, domain, dan SSL?</span>
+                <span class="w-8 h-8 rounded-full bg-bg-main border border-border-subtle flex items-center justify-center shrink-0 text-muted transition-transform duration-300 group-open:rotate-180 group-open:bg-accent group-open:text-primary">
+                  <span class="material-symbols-outlined text-[20px]">expand_more</span>
+                </span>
+              </summary>
+              <p class="mt-4 text-xs sm:text-sm text-muted leading-relaxed border-t border-border-subtle/60 pt-4">
+                Ya, seluruh paket yang kami sediakan sudah bersifat all-in dan siap pakai. Paket mencakup gratis domain (.com atau domain bisnis lainnya), cloud hosting berkecepatan tinggi dengan server terpercaya selama 1 tahun, serta sertifikat SSL gratis untuk keamanan data pelanggan.
+              </p>
+            </details>
+
+            <details class="group rounded-2xl border border-border-subtle p-6 transition-all duration-300 open:border-primary/40 bg-surface shadow-sm">
+              <summary class="flex cursor-pointer items-center justify-between gap-4 text-base font-bold text-primary group-hover:text-black list-none">
+                <span>3. Apakah website mudah saya kelola sendiri setelah selesai?</span>
+                <span class="w-8 h-8 rounded-full bg-bg-main border border-border-subtle flex items-center justify-center shrink-0 text-muted transition-transform duration-300 group-open:rotate-180 group-open:bg-accent group-open:text-primary">
+                  <span class="material-symbols-outlined text-[20px]">expand_more</span>
+                </span>
+              </summary>
+              <p class="mt-4 text-xs sm:text-sm text-muted leading-relaxed border-t border-border-subtle/60 pt-4">
+                Tentu saja. Kami membangun antarmuka CMS yang ramah pengguna dengan builder drag-and-drop visual. Selain itu, kami menyertakan sesi demo dan modul video panduan mandiri agar tim Anda dapat memperbarui foto, teks, artikel blog, atau katalog produk tanpa perlu pengetahuan coding teknis.
+              </p>
+            </details>
+
+            <details class="group rounded-2xl border border-border-subtle p-6 transition-all duration-300 open:border-primary/40 bg-surface shadow-sm">
+              <summary class="flex cursor-pointer items-center justify-between gap-4 text-base font-bold text-primary group-hover:text-black list-none">
+                <span>4. Apakah website DIGIVA ramah SEO dan mobile-friendly?</span>
+                <span class="w-8 h-8 rounded-full bg-bg-main border border-border-subtle flex items-center justify-center shrink-0 text-muted transition-transform duration-300 group-open:rotate-180 group-open:bg-accent group-open:text-primary">
+                  <span class="material-symbols-outlined text-[20px]">expand_more</span>
+                </span>
+              </summary>
+              <p class="mt-4 text-xs sm:text-sm text-muted leading-relaxed border-t border-border-subtle/60 pt-4">
+                Pasti. Standar pengembangan kami mengutamakan arsitektur ultra-responsif yang diuji di puluhan resolusi smartphone dan tablet. Kami juga menerapkan konfigurasi SEO on-page dasar (meta tags, sitemap XML, kompresi gambar generasi modern, dan verifikasi Google Search Console) agar website Anda cepat terindeks.
+              </p>
+            </details>
+
+            <details class="group rounded-2xl border border-border-subtle p-6 transition-all duration-300 open:border-primary/40 bg-surface shadow-sm">
+              <summary class="flex cursor-pointer items-center justify-between gap-4 text-base font-bold text-primary group-hover:text-black list-none">
+                <span>5. Bagaimana skema pembayaran dan termin proyek?</span>
+                <span class="w-8 h-8 rounded-full bg-bg-main border border-border-subtle flex items-center justify-center shrink-0 text-muted transition-transform duration-300 group-open:rotate-180 group-open:bg-accent group-open:text-primary">
+                  <span class="material-symbols-outlined text-[20px]">expand_more</span>
+                </span>
+              </summary>
+              <p class="mt-4 text-xs sm:text-sm text-muted leading-relaxed border-t border-border-subtle/60 pt-4">
+                Skema pembayaran transparan dan fleksibel dengan sistem termin: DP (uang muka) 50% saat kesepakatan kontrak kerja &amp; pengumpulan materi, kemudian sisa pelunasan 50% setelah website selesai diuji coba di server staging dan disetujui untuk go-live ke domain utama. Kami juga menyediakan invoice bisnis resmi dan faktur pajak.
+              </p>
+            </details>
+
+            <details class="group rounded-2xl border border-border-subtle p-6 transition-all duration-300 open:border-primary/40 bg-surface shadow-sm">
+              <summary class="flex cursor-pointer items-center justify-between gap-4 text-base font-bold text-primary group-hover:text-black list-none">
+                <span>6. Apakah ada garansi dan bantuan purna jual?</span>
+                <span class="w-8 h-8 rounded-full bg-bg-main border border-border-subtle flex items-center justify-center shrink-0 text-muted transition-transform duration-300 group-open:rotate-180 group-open:bg-accent group-open:text-primary">
+                  <span class="material-symbols-outlined text-[20px]">expand_more</span>
+                </span>
+              </summary>
+              <p class="mt-4 text-xs sm:text-sm text-muted leading-relaxed border-t border-border-subtle/60 pt-4">
+                Ya, setiap proyek dilengkapi garansi perbaikan bug dan kendala teknis gratis selama 30 hari kalender setelah serah terima live. Jika ada kendala tampilan atau fitur yang tidak berfungsi, tim teknis DIGIVA siap membantu dengan respon cepat via grup WhatsApp khusus klien.
+              </p>
+            </details>
+          </div>
+
+          <div class="mt-12 text-center reveal">
+            <p class="text-xs sm:text-sm text-muted">
+              Masih memiliki pertanyaan yang belum terjawab?
+              <a class="text-primary font-bold hover:underline inline-flex items-center gap-1 ml-1" href="https://wa.me/6287759375123?text=Halo%20DIGIVA,%20saya%20ingin%20bertanya%20seputar%20pembuatan%20website." rel="noopener noreferrer" target="_blank">
+                <span>Tanyakan langsung ke konsultan kami</span>
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- KONTAK SECTION -->
+      <section class="w-full py-20 lg:py-28 relative border-t border-border-subtle bg-bg-main" id="kontak">
+        <div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-tablet xl:px-margin">
+          <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border-subtle text-primary font-semibold text-xs mb-3 shadow-xs bg-surface">
+              <span class="material-symbols-outlined text-[16px] text-primary">contact_support</span>
+              Konsultasi Proyek
+            </div>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl text-primary font-extrabold tracking-tight">
+              Mari Diskusikan Proyek Website Anda
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-muted leading-relaxed">
+              Ceritakan kebutuhan bisnis Anda. Tim konsultan DIGIVA siap memberikan solusi arsitektur web terbaik, estimasi waktu, dan penawaran biaya yang transparan.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start reveal">
+            <!-- Left Column -->
+            <div class="lg:col-span-5 flex flex-col gap-6">
+              <div class="p-6 rounded-3xl bg-surface border border-border-subtle shadow-sm flex flex-col gap-5">
+                <h3 class="text-lg font-bold text-primary">Informasi Kontak Langsung</h3>
+                <div class="space-y-4 text-xs sm:text-sm">
+                  <a class="flex items-start gap-3 p-3.5 rounded-2xl bg-bg-main border border-border-subtle hover:border-primary/40 transition-all group" href="https://wa.me/6287759375123" rel="noopener noreferrer" target="_blank">
+                    <div class="w-10 h-10 rounded-xl bg-surface border border-border-subtle flex items-center justify-center text-primary group-hover:bg-accent shrink-0 transition-colors">
+                      <span class="material-symbols-outlined text-[20px]">chat</span>
+                    </div>
+                    <div>
+                      <span class="text-[11px] font-bold uppercase tracking-wider text-muted block">WhatsApp Cepat</span>
+                      <span class="text-sm font-bold text-primary block mt-0.5">+62 812-3456-7890</span>
+                      <span class="text-xs text-muted block mt-0.5">Respon cepat &lt; 15 menit di jam kerja</span>
+                    </div>
+                  </a>
+
+                  <a class="flex items-start gap-3 p-3.5 rounded-2xl bg-bg-main border border-border-subtle hover:border-primary/40 transition-all group" href="mailto:halo@digiva.id">
+                    <div class="w-10 h-10 rounded-xl bg-surface border border-border-subtle flex items-center justify-center text-primary group-hover:bg-accent shrink-0 transition-colors">
+                      <span class="material-symbols-outlined text-[20px]">mail</span>
+                    </div>
+                    <div>
+                      <span class="text-[11px] font-bold uppercase tracking-wider text-muted block">Email Resmi</span>
+                      <span class="text-sm font-bold text-primary block mt-0.5">halo@digiva.id</span>
+                      <span class="text-xs text-muted block mt-0.5">Kirimkan brief atau dokumen RFP</span>
+                    </div>
+                  </a>
+
+                  <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-bg-main border border-border-subtle">
+                    <div class="w-10 h-10 rounded-xl bg-surface border border-border-subtle flex items-center justify-center text-primary shrink-0">
+                      <span class="material-symbols-outlined text-[20px]">schedule</span>
+                    </div>
+                    <div>
+                      <span class="text-[11px] font-bold uppercase tracking-wider text-muted block">Jam Operasional</span>
+                      <span class="text-sm font-bold text-primary block mt-0.5">Senin – Jumat</span>
+                      <span class="text-xs text-muted block mt-0.5">09.00 – 18.00 WIB (Sabtu-Minggu Janji Temu)</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-6 rounded-3xl bg-surface border border-border-subtle shadow-sm flex flex-col gap-4">
+                <h4 class="text-sm font-bold text-primary uppercase tracking-wider">Mengapa Konsultasi di DIGIVA?</h4>
+                <ul class="flex flex-col gap-3 text-xs sm:text-sm text-muted">
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">verified</span>
+                    <span><strong class="text-primary">100% Bebas Biaya:</strong> Konsultasi &amp; rincian estimasi gratis tanpa komitmen finansial di awal.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">verified</span>
+                    <span><strong class="text-primary">Bespoke &amp; Solutif:</strong> Rekomendasi berdasarkan analisis target market, bukan template asal jadi.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">verified</span>
+                    <span><strong class="text-primary">Kerahasiaan Terjamin:</strong> Perjanjian Kerahasiaan (NDA) tersedia untuk proyek bisnis khusus.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Right Column: Consultation Form -->
+            <div class="lg:col-span-7">
+              <div class="p-8 sm:p-10 rounded-3xl bg-surface border border-border-subtle shadow-md">
+                <div class="mb-6">
+                  <h3 class="text-xl font-extrabold text-primary">Formulir Konsultasi Proyek</h3>
+                  <p class="mt-1 text-xs sm:text-sm text-muted">Isi data singkat berikut dan konsultan kami akan menghubungi Anda dengan penawaran terbaik.</p>
+                </div>
+
+                <!-- Inline Success Banner (Hidden by default) -->
+                <div id="form-success-banner" class="hidden mb-6 p-4 rounded-2xl bg-accent/25 border border-primary/20 flex items-start gap-3">
+                  <span class="material-symbols-outlined text-primary text-[22px] shrink-0 mt-0.5">check_circle</span>
+                  <div class="text-xs sm:text-sm text-primary">
+                    <p class="font-bold">Terima kasih! Permintaan konsultasi Anda telah diterima.</p>
+                    <p class="text-text-main mt-0.5">Tim DIGIVA akan segera menghubungi Anda via WhatsApp atau email dalam waktu kurang dari 15 menit pada jam kerja.</p>
+                  </div>
+                </div>
+
+                <form id="consultation-form" class="space-y-4">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label class="block text-xs font-bold text-primary mb-1.5">Nama Lengkap *</label>
+                      <input name="nama" class="w-full px-4 py-3 rounded-xl border border-border-subtle bg-bg-main text-sm text-primary placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-accent focus:border-primary transition-all" placeholder="e.g. Hendra Pratama" required type="text" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold text-primary mb-1.5">Nama Bisnis / Perusahaan</label>
+                      <input name="bisnis" class="w-full px-4 py-3 rounded-xl border border-border-subtle bg-bg-main text-sm text-primary placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-accent focus:border-primary transition-all" placeholder="e.g. PT Maju Digital Indonesia" type="text" />
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label class="block text-xs font-bold text-primary mb-1.5">Nomor WhatsApp Aktif *</label>
+                      <input name="whatsapp" class="w-full px-4 py-3 rounded-xl border border-border-subtle bg-bg-main text-sm text-primary placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-accent focus:border-primary transition-all" placeholder="e.g. 0812xxxxxxxx" required type="tel" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold text-primary mb-1.5">Email Bisnis *</label>
+                      <input name="email" class="w-full px-4 py-3 rounded-xl border border-border-subtle bg-bg-main text-sm text-primary placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-accent focus:border-primary transition-all" placeholder="nama@perusahaan.com" required type="email" />
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label class="block text-xs font-bold text-primary mb-1.5">Pilihan Layanan *</label>
+                      <select name="layanan" class="w-full px-4 py-3 rounded-xl border border-border-subtle bg-bg-main text-sm text-primary focus:outline-none focus:ring-2 focus:ring-accent focus:border-primary transition-all" required>
+                        <option value="">Pilih Jenis Layanan...</option>
+                        <option value="Professional Website Design">Professional Website Design</option>
+                        <option value="WordPress & Elementor Dev">WordPress &amp; Elementor Dev</option>
+                        <option value="Custom Web Development">Custom Web Development (Next.js/Laravel)</option>
+                        <option value="Landing Page Konversi Tinggi">Landing Page Konversi Tinggi</option>
+                        <option value="E-Commerce Storefront">E-Commerce Storefront</option>
+                        <option value="Website Redesign & Revamp">Website Redesign &amp; Revamp</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-xs font-bold text-primary mb-1.5">Estimasi Budget</label>
+                      <select name="budget" class="w-full px-4 py-3 rounded-xl border border-border-subtle bg-bg-main text-sm text-primary focus:outline-none focus:ring-2 focus:ring-accent focus:border-primary transition-all">
+                        <option value="< Rp 3 Juta (Starter)">&lt; Rp 3 Juta (Starter)</option>
+                        <option selected value="Rp 3.5 Juta – 7 Juta (Business Pro)">Rp 3.5 Juta – 7 Juta (Business Pro)</option>
+                        <option value="> Rp 7.5 Juta (Enterprise / Custom)">&gt; Rp 7.5 Juta (Enterprise / Custom)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-bold text-primary mb-1.5">Pesan / Detail Kebutuhan *</label>
+                    <textarea name="pesan" class="w-full px-4 py-3 rounded-xl border border-border-subtle bg-bg-main text-sm text-primary placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-accent focus:border-primary transition-all" placeholder="Ceritakan tujuan website Anda, fitur yang diinginkan, atau referensi desain..." required rows="4"></textarea>
+                  </div>
+
+                  <button class="w-full py-4 px-6 rounded-xl bg-accent text-primary font-extrabold text-sm sm:text-base hover:bg-accent-hover shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 group mt-2" type="submit">
+                    <span>Kirim Permintaan Konsultasi Gratis</span>
+                    <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                  </button>
+
+                  <p class="text-center text-[11px] text-muted flex items-center justify-center gap-1.5 mt-2">
+                    <span class="material-symbols-outlined text-[14px] text-primary">lock</span>
+                    <span>Data Anda 100% aman dan hanya digunakan untuk keperluan konsultasi proyek DIGIVA.</span>
+                  </p>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FLOATING WHATSAPP QUICK BUTTON -->
+  <a href="https://wa.me/6287759375123?text=Halo%20DIGIVA,%20saya%20ingin%20konsultasi%20pembuatan%20website." target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp DIGIVA" class="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 px-4 py-3 rounded-full bg-primary text-dark-text shadow-xl border border-white/15 hover:scale-105 transition-transform group">
+    <span class="w-2.5 h-2.5 rounded-full bg-accent animate-pulse"></span>
+    <span class="material-symbols-outlined text-accent text-[20px]">chat</span>
+    <span class="hidden sm:inline text-xs font-bold tracking-wide">Chat Konsultan</span>
+  </a>
+
+  <!-- FOOTER -->
+  <footer class="w-full bg-dark-surface border-t border-white/10 pt-space-xl pb-space-lg text-dark-text">
+    <div class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-tablet xl:px-margin">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter mb-space-xl">
+        <!-- Col 1 -->
+        <div class="lg:col-span-5 flex flex-col gap-space-sm">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-accent text-primary font-black text-sm flex items-center justify-center">D</div>
+            <span class="text-xl text-dark-text tracking-tight font-extrabold">DIGIVA</span>
+          </div>
+          <p class="text-xs sm:text-sm text-dark-text/75 max-w-md leading-relaxed mt-1">
+            Digital Solution Studio spesialis website berkinerja tinggi untuk bisnis &amp; UMKM Indonesia. Membantu transformasi digital dengan solusi terukur, elegan, dan siap konversi.
+          </p>
+          <div class="flex items-center gap-2 mt-2">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-accent animate-pulse"></span>
+            <span class="text-xs font-bold text-accent">Tersedia untuk Proyek Baru &amp; Kemitraan</span>
+          </div>
+        </div>
+
+        <!-- Col 2 -->
+        <div class="lg:col-span-3 flex flex-col gap-space-sm">
+          <h4 class="text-sm font-bold text-dark-text uppercase tracking-wider">Daftar Layanan</h4>
+          <ul class="flex flex-col gap-2 text-xs sm:text-sm text-dark-text/75">
+            <li><a class="hover:text-accent transition-colors" href="#layanan">Professional Website Design</a></li>
+            <li><a class="hover:text-accent transition-colors" href="#layanan">WordPress &amp; Elementor</a></li>
+            <li><a class="hover:text-accent transition-colors" href="#layanan">Custom Web Dev</a></li>
+            <li><a class="hover:text-accent transition-colors" href="#layanan">Landing Page Konversi Tinggi</a></li>
+            <li><a class="hover:text-accent transition-colors" href="#layanan">E-Commerce Storefront</a></li>
+            <li><a class="hover:text-accent transition-colors" href="#layanan">Website Redesign &amp; Speed Optimization</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3 -->
+        <div class="lg:col-span-4 flex flex-col gap-space-sm">
+          <h4 class="text-sm font-bold text-dark-text uppercase tracking-wider">Hubungi Studio</h4>
+          <div class="flex flex-col gap-2.5 text-xs sm:text-sm text-dark-text/75">
+            <div class="flex items-start gap-2">
+              <span class="material-symbols-outlined text-accent text-[18px]">chat</span>
+              <span>WhatsApp: +62 812-3456-7890</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <span class="material-symbols-outlined text-accent text-[18px]">mail</span>
+              <span>Email: hello@digiva.id</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <span class="material-symbols-outlined text-accent text-[18px]">location_on</span>
+              <span>Lokasi: Jakarta, Indonesia</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <span class="material-symbols-outlined text-accent text-[18px]">schedule</span>
+              <span>Jam Operasional: Senin - Jumat (09:00 - 18:00 WIB)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-space-md border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-space-sm text-xs text-dark-text/60">
+        <p>© 2025 DIGIVA: Digital Solution for a Better Business. All rights reserved.</p>
+        <p class="text-right">Dirancang dengan standar performa modern &amp; arsitektur enterprise.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVITY SCRIPTS -->
+  <script>
+    // 1. Mobile Navigation Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      mobileMenuIcon.textContent = isHidden ? 'close' : 'menu';
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuIcon.textContent = 'menu';
+      });
+    });
+
+    // 2. Functional Portfolio Filter
+    const filterButtons = document.querySelectorAll('#portfolio-filters .filter-btn');
+    const portfolioItems = document.querySelectorAll('#portfolio-grid .portfolio-item');
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', function () {
+        const selectedFilter = this.getAttribute('data-filter');
+
+        // Update active button style
+        filterButtons.forEach(btn => {
+          btn.className = 'filter-btn px-4 py-2 rounded-xl bg-bg-main border border-border-subtle text-muted hover:text-primary hover:bg-surface font-semibold text-xs sm:text-sm transition-all';
+        });
+        this.className = 'filter-btn px-4 py-2 rounded-xl bg-primary text-dark-text font-bold text-xs sm:text-sm shadow-sm transition-all';
+
+        // Filter portfolio cards
+        portfolioItems.forEach(item => {
+          const category = item.getAttribute('data-category');
+          if (selectedFilter === 'all' || category === selectedFilter) {
+            item.style.display = 'block';
+            requestAnimationFrame(() => {
+              item.style.opacity = '1';
+              item.style.transform = 'scale(1)';
+            });
+          } else {
+            item.style.opacity = '0';
+            item.style.transform = 'scale(0.97)';
+            setTimeout(() => {
+              item.style.display = 'none';
+            }, 200);
+          }
+        });
+      });
+    });
+
+    // 3. Scroll Reveal Observer
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // 4. Active Nav Scroll Spy
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('#desktop-nav .nav-link');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 140;
+        if (window.scrollY >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.className = 'nav-link px-3.5 py-2 rounded-lg text-sm font-semibold text-muted hover:text-primary hover:bg-surface/60 transition-all';
+        if (link.getAttribute('data-target') === current) {
+          link.className = 'nav-link px-3.5 py-2 transition-all bg-surface text-primary font-bold rounded-lg text-sm shadow-xs';
+        }
+      });
+    }, { passive: true });
+
+    // 5. Consultation Form Submission Handler
+    const consultationForm = document.getElementById('consultation-form');
+    const successBanner = document.getElementById('form-success-banner');
+
+    consultationForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      successBanner.classList.remove('hidden');
+      successBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      this.reset();
+    });
+  </script>
+</body>
+</html>
