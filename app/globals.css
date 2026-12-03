@@ -30,6 +30,7 @@
   /* COLORS */
   --color-bg-main: #FAF9F4;
   --color-surface: #FFFFFF;
+  --color-hero: #20211D;
   --color-primary: #000000;
   --color-text-main: #20211D;
   --color-muted: #74766E;
@@ -40,91 +41,96 @@
   --color-accent: #C7F312;
   --color-accent-hover: #B5DF00;
 
-/* FONT FAMILIES */
---font-sans: var(--font-inter), sans-serif;
---font-body: var(--font-inter), sans-serif;
---font-headline: var(--font-space-grotesk), sans-serif;
---font-display: var(--font-space-grotesk), sans-serif;
---font-label: var(--font-space-grotesk), sans-serif;
+
+ /* FONT FAMILIES */
+--default-font-family: var(--font-inter), Arial, sans-serif;
+--default-font-feature-settings: normal;
+--default-font-variation-settings: normal;
+--font-sans: var(--font-inter), Arial, sans-serif;
+--font-body: var(--font-inter), Arial, sans-serif;
+--font-headline: var(--font-space-grotesk), Arial, sans-serif;
+--font-display: var(--font-space-grotesk), Arial, sans-serif;
+--font-label: var(--font-space-mono), monospace;
 --font-mono: var(--font-space-mono), monospace;
 
   /* DISPLAY XL */
   --text-display-xl: 5.5rem;
-  --text-display-xl--line-height: 5.75rem;
-  --text-display-xl--letter-spacing: -0.04em;
+  --text-display-xl--line-height: 1.08;
+  --text-display-xl--letter-spacing: -0.045em;
   --text-display-xl--font-weight: 700;
 
   /* DISPLAY LG */
   --text-display-lg: 4rem;
-  --text-display-lg--line-height: 4.25rem;
-  --text-display-lg--letter-spacing: -0.035em;
+  --text-display-lg--line-height: 1.1;
+  --text-display-lg--letter-spacing: -0.04em;
   --text-display-lg--font-weight: 700;
 
   /* DISPLAY XL MOBILE */
   --text-display-xl-mobile: 3rem;
-  --text-display-xl-mobile--line-height: 3.25rem;
-  --text-display-xl-mobile--letter-spacing: -0.03em;
+  --text-display-xl-mobile--line-height: 1.12;
+  --text-display-xl-mobile--letter-spacing: -0.035em;
   --text-display-xl-mobile--font-weight: 700;
 
   /* DISPLAY LG MOBILE */
   --text-display-lg-mobile: 2.25rem;
-  --text-display-lg-mobile--line-height: 2.5rem;
+  --text-display-lg-mobile--line-height: 1.15;
   --text-display-lg-mobile--letter-spacing: -0.03em;
   --text-display-lg-mobile--font-weight: 700;
 
   /* HEADLINE LG */
-  --text-headline-lg: 2.75rem;
-  --text-headline-lg--line-height: 3rem;
-  --text-headline-lg--letter-spacing: -0.03em;
+  --text-headline-lg: 3rem;
+  --text-headline-lg--line-height: 1.15;
+  --text-headline-lg--letter-spacing: -0.035em;
   --text-headline-lg--font-weight: 700;
 
   /* HEADLINE LG MOBILE */
-  --text-headline-lg-mobile: 1.75rem;
-  --text-headline-lg-mobile--line-height: 2rem;
-  --text-headline-lg-mobile--letter-spacing: -0.025em;
+  --text-headline-lg-mobile: 2rem;
+  --text-headline-lg-mobile--line-height: 1.2;
+  --text-headline-lg-mobile--letter-spacing: -0.03em;
   --text-headline-lg-mobile--font-weight: 700;
 
   /* HEADLINE MD */
-  --text-headline-md: 1.75rem;
-  --text-headline-md--line-height: 2.125rem;
-  --text-headline-md--letter-spacing: -0.025em;
+  --text-headline-md: 1.25rem;
+  --text-headline-md--line-height: 1.35;
+  --text-headline-md--letter-spacing: -0.02em;
   --text-headline-md--font-weight: 600;
 
   /* HEADLINE SM */
-  --text-headline-sm: 1.25rem;
-  --text-headline-sm--line-height: 1.625rem;
-  --text-headline-sm--letter-spacing: -0.02em;
+  --text-headline-sm: 1.125rem;
+  --text-headline-sm--line-height: 1.4;
+  --text-headline-sm--letter-spacing: -0.015em;
   --text-headline-sm--font-weight: 600;
 
   /* BODY LG */
   --text-body-lg: 1.125rem;
-  --text-body-lg--line-height: 1.8rem;
-  --text-body-lg--letter-spacing: -0.01em;
+  --text-body-lg--line-height: 1.7;
+  --text-body-lg--letter-spacing: 0;
   --text-body-lg--font-weight: 400;
 
   /* BODY MD */
   --text-body-md: 1rem;
-  --text-body-md--line-height: 1.6rem;
-  --text-body-md--letter-spacing: 0em;
+  --text-body-md--line-height: 1.65;
+  --text-body-md--letter-spacing: 0;
   --text-body-md--font-weight: 400;
 
   /* BODY SM */
   --text-body-sm: 0.875rem;
-  --text-body-sm--line-height: 1.4rem;
-  --text-body-sm--letter-spacing: 0em;
+  --text-body-sm--line-height: 1.6;
+  --text-body-sm--letter-spacing: 0;
   --text-body-sm--font-weight: 400;
 
   /* LABEL MD */
-  --text-label-md: 0.875rem;
-  --text-label-md--line-height: 1.125rem;
-  --text-label-md--letter-spacing: 0.02em;
-  --text-label-md--font-weight: 500;
+  --text-label-md: 0.75rem;
+  --text-label-md--line-height: 1.4;
+  --text-label-md--letter-spacing: 0.08em;
+  --text-label-md--font-weight: 600;
 
   /* LABEL SM */
-  --text-label-sm: 0.75rem;
-  --text-label-sm--line-height: 1rem;
-  --text-label-sm--letter-spacing: 0.06em;
+  --text-label-sm: 0.625rem;
+  --text-label-sm--line-height: 1.4;
+  --text-label-sm--letter-spacing: 0.1em;
   --text-label-sm--font-weight: 600;
+
 
   /* SPACING */
   --spacing-gutter: 1.5rem;
@@ -149,21 +155,26 @@
   --radius-3xl: 1.5rem;
 }
 
+
 /* ========================================
    03. BASE TYPOGRAPHY
 ======================================== */
 
 @layer base {
-  html,
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+  }
+
   body {
     margin: 0;
     padding: 0;
     background-color: var(--color-bg-main);
     color: var(--color-text-main);
-    font-family: var(--font-inter), sans-serif;
-    font-size: 16px;
+    font-family: var(--font-body);
+    font-size: 1rem;
     font-weight: 400;
-    line-height: 1.6;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -174,9 +185,17 @@
   h4,
   h5,
   h6 {
-    font-family: var(--font-space-grotesk), sans-serif;
+    margin: 0;
+    font-family: var(--font-headline);
+    font-weight: 700;
     color: inherit;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
     text-wrap: balance;
+  }
+
+  p {
+    margin: 0;
   }
 
   button,
@@ -185,7 +204,12 @@
   select {
     font: inherit;
   }
+
+  button {
+    cursor: pointer;
+  }
 }
+
 /* ========================================
    04. TYPOGRAPHY UTILITIES
 ======================================== */
@@ -193,19 +217,20 @@
 @layer utilities {
   .font-headline,
   .font-display {
-    font-family: var(--font-space-grotesk), sans-serif;
+    font-family: var(--font-headline);
   }
 
   .font-label,
   .font-mono {
-    font-family: var(--font-space-mono), monospace;
+    font-family: var(--font-label);
   }
 
   .font-body,
   .font-sans {
-    font-family: var(--font-inter), sans-serif;
+    font-family: var(--font-body);
   }
 }
+
 /* ========================================
    05. ARCHITECTURAL GRID
 ======================================== */
@@ -289,34 +314,4 @@
 
 details > summary::-webkit-details-marker {
   display: none;
-}
-/* ========================================
-   09. GLOBAL FONT OVERRIDE
-======================================== */
-
-html,
-body,
-body * {
-  font-family: var(--font-inter), sans-serif;
-}
-
-/* Headings */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-space-grotesk), sans-serif;
-}
-
-/* Section labels and technical text */
-.font-label,
-.font-mono {
-  font-family: var(--font-space-mono), monospace;
-}
-
-/* Material Symbols must retain their icon font */
-.material-symbols-outlined {
-  font-family: "Material Symbols Outlined" !important;
 }

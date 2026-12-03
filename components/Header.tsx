@@ -8,9 +8,10 @@ import { usePathname } from "next/navigation";
 const navigation = [
   { label: "Beranda", href: "/" },
   { label: "Layanan", href: "/layanan" },
-  { label: "Portofolio", href: "/portofolio" },
+  { label: "Portfolio", href: "/portofolio" },
+  { label: "Harga", href: "/harga" },
   { label: "Tentang Kami", href: "/tentang-kami" },
-  { label: "Kontak", href: "/kontak" },
+  { label: "Blog", href: "/blog" },
 ];
 
 export default function Header() {
@@ -37,7 +38,7 @@ export default function Header() {
               AHONKA
             </span>
 
-            <span className="mt-1 text-[9px] font-medium uppercase leading-none tracking-[0.16em] text-muted sm:text-[10px]">
+            <span className="mt-1 font-label text-label-sm font-medium uppercase leading-none tracking-[0.12em] text-muted">
               Studio Solusi Digital
             </span>
           </div>
@@ -49,14 +50,18 @@ export default function Header() {
           className="hidden items-center gap-6 xl:flex 2xl:gap-8"
         >
           {navigation.map((item) => {
-            const isActive = pathname === item.href;
+            
+const isActive =
+  pathname === item.href ||
+  (item.href !== "/" && pathname.startsWith(`${item.href}/`));
+
 
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors duration-200 ${
+                className={`whitespace-nowrap font-sans text-xs font-semibold uppercase tracking-[0.08em] transition-colors duration-200 ${
                   isActive
                     ? "text-primary"
                     : "text-muted hover:text-primary"
@@ -71,13 +76,17 @@ export default function Header() {
         {/* RIGHT ACTIONS */}
         <div className="flex shrink-0 items-center gap-3 sm:gap-4">
           {/* DESKTOP CTA */}
-          <Link
-            href="/kontak"
-            className="group hidden min-h-11 items-center gap-2.5 bg-primary px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-white transition-colors duration-200 hover:bg-accent hover:text-primary sm:inline-flex sm:px-6"
-          >
-            <span className="h-2 w-2 animate-pulse rounded-full bg-accent transition-colors group-hover:bg-primary" />
-            Konsultasikan Proyek
-          </Link>
+          
+<a
+  href="https://wa.me/6287759375123?text=Halo%20AHONKA,%20saya%20ingin%20berkonsultasi%20mengenai%20proyek%20website."
+  target="_blank"
+  rel="noopener noreferrer"
+  className="group hidden min-h-11 items-center gap-2.5 bg-primary px-5 py-3 font-sans text-xs font-semibold uppercase tracking-[0.08em] text-white transition-colors duration-200 hover:bg-accent hover:text-primary sm:inline-flex sm:px-6"
+>
+  <span className="h-2 w-2 animate-pulse rounded-full bg-accent transition-colors group-hover:bg-primary" />
+  Konsultasikan Proyek
+</a>
+
 
           {/* MOBILE MENU BUTTON */}
           <button
@@ -111,7 +120,11 @@ export default function Header() {
             className="mx-auto flex max-w-[1440px] flex-col gap-1 px-gutter-mobile py-4 md:px-margin-tablet"
           >
             {navigation.map((item) => {
-              const isActive = pathname === item.href;
+              
+const isActive =
+  pathname === item.href ||
+  (item.href !== "/" && pathname.startsWith(`${item.href}/`));
+
 
               return (
                 <Link
@@ -119,7 +132,7 @@ export default function Header() {
                   href={item.href}
                   onClick={closeMenu}
                   aria-current={isActive ? "page" : undefined}
-                  className={`flex items-center justify-between px-4 py-3 text-xs font-semibold uppercase tracking-[0.12em] transition-colors hover:bg-bg-main hover:text-primary ${
+                  className={`flex items-center justify-between px-4 py-3 font-sans text-sm font-semibold uppercase tracking-[0.08em] transition-colors hover:bg-bg-main hover:text-primary ${
                     isActive ? "text-primary" : "text-muted"
                   }`}
                 >
@@ -133,14 +146,18 @@ export default function Header() {
             })}
 
             {/* MOBILE CTA */}
-            <Link
-              href="/kontak"
-              onClick={closeMenu}
-              className="mt-3 inline-flex min-h-12 items-center justify-center gap-2 bg-primary px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-accent hover:text-primary"
-            >
-              <span className="h-2 w-2 rounded-full bg-accent" />
-              Konsultasikan Proyek
-            </Link>
+            
+<a
+  href="https://wa.me/6287759375123?text=Halo%20AHONKA,%20saya%20ingin%20berkonsultasi%20mengenai%20proyek%20website."
+  target="_blank"
+  rel="noopener noreferrer"
+  onClick={closeMenu}
+  className="mt-3 inline-flex min-h-12 items-center justify-center gap-2 bg-primary px-5 py-3 font-sans text-sm font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-accent hover:text-primary"
+>
+  <span className="h-2 w-2 rounded-full bg-accent" />
+  Konsultasikan Proyek
+</a>
+
           </nav>
         </div>
       </div>

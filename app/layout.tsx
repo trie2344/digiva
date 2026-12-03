@@ -1,29 +1,38 @@
 
 import type { Metadata } from "next";
 import "./globals.css";
-import { Inter, Space_Grotesk, Space_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import SiteShell from "@/components/SiteShell";
 import { Suspense } from "react";
 import Footer from "@/components/Footer";
 
-const spaceMono = Space_Mono({
-  variable: "--font-space-mono",
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  display: "swap",
-});
-
-const inter = Inter({
+const inter = localFont({
+  src: [
+    { path: "../public/fonts/inter/Inter-Regular.ttf", weight: "400", style: "normal" },
+    { path: "../public/fonts/inter/Inter-Medium.ttf", weight: "500", style: "normal" },
+    { path: "../public/fonts/inter/Inter-SemiBold.ttf", weight: "600", style: "normal" },
+    { path: "../public/fonts/inter/Inter-Bold.ttf", weight: "700", style: "normal" },
+  ],
   variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const spaceGrotesk = localFont({
+  src: [
+    { path: "../public/fonts/space-grotesk/SpaceGrotesk-Medium.ttf", weight: "500", style: "normal" },
+    { path: "../public/fonts/space-grotesk/SpaceGrotesk-SemiBold.ttf", weight: "600", style: "normal" },
+    { path: "../public/fonts/space-grotesk/SpaceGrotesk-Bold.ttf", weight: "700", style: "normal" },
+  ],
   variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  display: "swap",
+});
+
+const spaceMono = localFont({
+  src: [
+    { path: "../public/fonts/space-mono/SpaceMono-Regular.ttf", weight: "400", style: "normal" },
+    { path: "../public/fonts/space-mono/SpaceMono-Bold.ttf", weight: "700", style: "normal" },
+  ],
+  variable: "--font-space-mono",
   display: "swap",
 });
 
@@ -56,7 +65,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id">
+    <html
+  lang="id"
+  className={`${inter.variable} ${spaceGrotesk.variable} ${spaceMono.variable}`}
+>
       <head>
         <link
           rel="stylesheet"
@@ -64,9 +76,7 @@ export default function RootLayout({
         />
       </head>
 
-      <body
-        className={`${inter.variable} ${spaceGrotesk.variable} ${spaceMono.variable}`}
-      >
+      <body>
         <Suspense fallback={null}>
   <SiteShell
     footer={

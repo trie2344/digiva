@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import PageBanner from "@/components/PageBanner";
 import Advantages from "@/components/Advantages";
+import Contact from "@/components/Contact";
 
 const approaches = [
   {
@@ -172,7 +173,9 @@ export default function TentangKamiPage() {
           </div>
 
           <Link
-            href="/kontak"
+  href="https://wa.me/6287759375123?text=Halo%20AHONKA,%20saya%20ingin%20berkonsultasi%20mengenai%20proyek%20website."
+  target="_blank"
+rel="noopener noreferrer"
             className="group inline-flex min-h-14 shrink-0 items-center gap-5 bg-primary px-7 py-4 text-sm font-semibold text-dark-text transition-all duration-300 hover:-translate-y-1 hover:bg-dark-surface"
           >
             Hubungi Kami
@@ -182,6 +185,8 @@ export default function TentangKamiPage() {
           </Link>
         </div>
       </section>
+      {/* CONTACT */}
+<Contact />
     </main>
   );
 }

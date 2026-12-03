@@ -26,26 +26,19 @@ export const project = defineType({
     }),
 
     defineField({
-      name: "category",
-      title: "Kategori Proyek",
-      type: "string",
-      options: {
-        list: [
-          { title: "Company Profile", value: "Company Profile" },
-          { title: "E-Commerce", value: "E-Commerce" },
-          { title: "Landing Page", value: "Landing Page" },
-          { title: "Custom Website", value: "Custom Website" },
-        ],
-      },
-      validation: (Rule) => Rule.required(),
-    }),
-
+  name: "category",
+  title: "Kategori Proyek",
+  type: "string",
+  description: "Tulis kategori proyek secara bebas.",
+  validation: (Rule) => Rule.required(),
+}),
+  
     defineField({
       name: "description",
       title: "Deskripsi Proyek",
       type: "text",
       rows: 4,
-      validation: (Rule) => Rule.required(),
+      // validation: (Rule) => Rule.required(),
     }),
 
     defineField({
@@ -58,6 +51,8 @@ export const project = defineType({
       validation: (Rule) => Rule.required(),
     }),
 
+
+    
     defineField({
       name: "technologies",
       title: "Teknologi yang Digunakan",

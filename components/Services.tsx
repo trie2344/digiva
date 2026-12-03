@@ -5,27 +5,24 @@ const services = [
     category: "CORP",
     title: "Website Company Profile",
     description:
-      "Tampilkan bisnis Anda secara profesional. Website company profile membantu calon pelanggan mengenal bisnis, memahami layanan, melihat keunggulan, dan menemukan informasi kontak resmi dengan mudah.",
-    detail: "Citra Brand · Kepercayaan",
-    highlight: "Profil Lengkap",
+      "Bangun kepercayaan calon klien dan partner lewat profil usaha, daftar layanan, serta jalur kontak resmi yang jelas",
+    detail: "Cocok untuk jasa,kontraktor,konsultan,dan perusahaan.",
   },
   {
     number: "02",
     category: "CONVERT",
     title: "Landing Page",
     description:
-      "Sampaikan penawaran Anda dengan lebih terarah. Landing page dirancang khusus untuk memperkenalkan produk, layanan, atau kampanye promosi tertentu dengan alur persuasif yang mendorong konversi.",
-    detail: "High-Conversion · Iklan & Leads",
-    highlight: "Fokus Tunggal",
+      "Sampaikan satu penawaran utama secara terfokus dengan alur baca yang mengarahkan pengunjung ke kontak atau pemesanan.",
+    detail: "Cocok untuk promo,produk unggulan,dan kampanye iklan",
   },
   {
     number: "03",
     category: "COMMERCE",
     title: "Toko Online (E-Commerce)",
     description:
-      "Perluas jangkauan penjualan bisnis Anda. Bangun toko online mandiri yang memudahkan pelanggan menjelajahi katalog produk, melakukan pemesanan, dan menyelesaikan transaksi terintegrasi 24 jam.",
-    detail: "Payment & Ongkir Otomatis",
-    highlight: "Toko Mandiri",
+      "Hadirkan katalog produk yang teratur dengan alur pemesanan mandiri, informasi ongkir, dan kemudahan transaksi.",
+    detail: "Cocok untuk brand produk dan toko ritel",
   },
   {
     number: "04",
@@ -34,7 +31,6 @@ const services = [
     description:
       "Kelola website Anda secara fleksibel. Website berbasis WordPress memberikan kendali mandiri untuk mengedit halaman, mengunggah portofolio, mempublikasikan artikel, tanpa harus tergantung pada developer.",
     detail: "CMS Intuitif · Mudah Dikelola",
-    highlight: "User-Friendly",
   },
   {
     number: "05",
@@ -43,7 +39,6 @@ const services = [
     description:
       "Saatnya website Anda berkembang bersama bisnis. Kami merombak website lama agar memiliki tampilan estetis kontemporer, struktur rapi, performa cepat, dan keamanan server yang terjamin.",
     detail: "Modernisasi · Speed Optimization",
-    highlight: "Upgrade Total",
   },
   {
     number: "06",
@@ -52,7 +47,6 @@ const services = [
     description:
       "Solusi digital yang mengikuti cara kerja bisnis Anda. Kami mengembangkan portal web internal, sistem booking kustom, kalkulator interaktif, atau integrasi API kompleks sesuai alur operasional.",
     detail: "Custom Stack · API Integration",
-    highlight: "Bespoke Code",
   },
 ];
 
@@ -70,25 +64,25 @@ export default function Services({ limit }: ServicesProps) {
       className="w-full border-y border-border-subtle bg-bg-main py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto w-full max-w-[1440px] px-gutter-mobile md:px-margin-tablet lg:px-margin">
+
         {/* SECTION HEADER */}
-        <div className="grid grid-cols-1 gap-8 border-b border-border-subtle pb-10 sm:pb-12 lg:grid-cols-2 lg:items-end lg:gap-16 lg:pb-14">
+        <div className="grid grid-cols-1 gap-8 pb-10 sm:pb-12 lg:grid-cols-2 lg:items-end lg:gap-16 lg:pb-14">
+
           <div>
-            <p className="relative mb-6 inline-flex px-3 py-2 font-label text-[10px] font-bold uppercase tracking-[0.2em] text-muted sm:text-xs">
+            <p className="relative mb-6 inline-flex px-3 py-2 font-label text-label-md font-semibold uppercase tracking-[0.12em] text-muted">
               <span className="absolute right-0 top-0 h-3 w-3 border-r border-t border-accent/50" />
               <span className="absolute bottom-0 left-0 h-3 w-3 border-b border-l border-accent/50" />
               Layanan Kami
             </p>
 
-            <h2 className="font-headline text-3xl font-bold leading-[1.12] tracking-tight text-primary sm:text-4xl lg:text-5xl">
-              Solusi Website untuk Setiap Kebutuhan Bisnis.
+            <h2 className="font-headline text-headline-lg-mobile font-bold text-primary lg:text-headline-lg">
+              Solusi Sesuai Kebutuhan
             </h2>
           </div>
 
           <div className="max-w-2xl lg:justify-self-end">
-            <p className="text-sm leading-[1.9] text-muted sm:text-base lg:text-[17px]">
-              Setiap bisnis memiliki kebutuhan digital yang berbeda. Kami
-              menyediakan solusi website yang fleksibel, mulai dari membangun
-              kehadiran digital hingga mengembangkan sistem operasional.
+            <p className="text-body-md leading-relaxed text-muted lg:text-body-lg">
+              Pilih jenis website yang paling pas dengan tahap dan target bisnis Anda saat ini.
             </p>
           </div>
         </div>
@@ -98,11 +92,12 @@ export default function Services({ limit }: ServicesProps) {
           {visibleServices.map((service) => (
             <article
               key={service.number}
-              className="group flex min-h-[340px] flex-col justify-between border border-border-subtle bg-bg-main p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary sm:p-7 lg:min-h-[360px] lg:p-8"
+              className="group flex min-h-[340px] flex-col justify-between border border-border-subtle bg-bg-main p-6 shadow-[0_2px_12px_rgba(0,0,0,0.035)] transition-all duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-[0_8px_24px_rgba(0,0,0,0.07)] sm:p-7 lg:min-h-[360px] lg:p-8"
             >
               <div>
+                {/* NUMBER AND CATEGORY */}
                 <div className="flex items-center justify-between">
-                  <span className="font-label text-[10px] tracking-wider text-muted sm:text-xs">
+                  <span className="font-label text-label-sm font-semibold tracking-[0.12em] text-muted">
                     {service.number} / {service.category}
                   </span>
 
@@ -111,27 +106,27 @@ export default function Services({ limit }: ServicesProps) {
                   </span>
                 </div>
 
-                <h3 className="mt-12 font-headline text-xl font-semibold leading-snug tracking-tight text-primary sm:text-2xl">
+                {/* TITLE */}
+                <h3 className="mt-12 font-headline text-headline-sm font-semibold leading-snug text-primary">
                   {service.title}
                 </h3>
 
-                <p className="mt-4 text-sm leading-[1.9] text-muted">
+                {/* DESCRIPTION */}
+                <p className="mt-4 text-body-sm leading-relaxed text-muted">
                   {service.description}
                 </p>
               </div>
 
+              {/* SERVICE DETAIL */}
               <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-5">
-                <span className="text-[10px] font-medium uppercase tracking-wider text-muted sm:text-[11px]">
+                <span className="font-label text-label-sm font-semibold uppercase tracking-[0.08em] text-muted">
                   {service.detail}
-                </span>
-
-                <span className="font-label text-[9px] font-bold uppercase tracking-wider text-secondary sm:text-[10px]">
-                  {service.highlight}
                 </span>
               </div>
             </article>
           ))}
         </div>
+
       </div>
     </section>
   );

@@ -43,23 +43,21 @@ export default function Workflow() {
 
           {/* LEFT COLUMN */}
           <div>
-            <p className="relative mb-6 inline-flex px-3 py-2 font-label text-[10px] font-bold uppercase tracking-[0.2em] text-muted sm:text-xs">
+            <p className="relative mb-6 inline-flex px-3 py-2 font-label text-label-md font-bold uppercase tracking-[0.12em] text-muted">
               <span className="absolute right-0 top-0 h-3 w-3 border-r border-t border-accent/50" />
               <span className="absolute bottom-0 left-0 h-3 w-3 border-b border-l border-accent/50" />
               Proses Pengerjaan
             </p>
 
-            <h2 className="font-headline text-3xl font-bold leading-[1.12] tracking-tight text-primary sm:text-4xl lg:text-5xl">
-              Dari Ide hingga Website Siap Diluncurkan.
+            <h2 className="font-headline text-headline-lg-mobile font-bold text-primary lg:text-headline-lg">
+              Alur Kerja Terarah
             </h2>
           </div>
 
           {/* RIGHT COLUMN */}
           <div className="max-w-2xl lg:justify-self-end">
-            <p className="text-sm leading-[1.9] text-muted sm:text-base lg:text-[17px]">
-              Kami menerapkan alur kerja yang terstruktur dan terukur agar
-              setiap tahap berjalan jelas, transparan, serta selaras dengan
-              ekspektasi hasil yang Anda targetkan.
+            <p className="text-body-md text-muted lg:text-body-lg">
+              Langkah pengerjaan disusun bertahap agar Anda selalu tahu progres proyek dari awal hingga serah terima.
             </p>
           </div>
         </div>
@@ -82,19 +80,19 @@ export default function Workflow() {
                 </div>
 
                 {/* TITLE */}
-                <h3 className="font-headline text-xl font-semibold leading-snug text-primary sm:text-2xl">
+                <h3 className="font-headline text-headline-sm font-semibold text-primary">
                   {step.title}
                 </h3>
 
                 {/* DESCRIPTION */}
-                <p className="mt-4 text-sm leading-[1.9] text-muted">
+                <p className="mt-4 text-body-sm text-muted">
                   {step.description}
                 </p>
               </div>
 
               {/* STEP LABEL */}
               <div className="mt-9 border-t border-border-subtle pt-5">
-                <span className="font-label text-[9px] font-bold uppercase leading-relaxed tracking-wider text-secondary sm:text-[10px]">
+                <span className="font-label text-label-sm font-bold uppercase leading-relaxed tracking-[0.08em] text-secondary">
                   {step.label}
                 </span>
               </div>

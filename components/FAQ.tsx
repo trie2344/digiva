@@ -1,4 +1,8 @@
 
+"use client";
+
+import { useState } from "react";
+
 const faqs = [
   {
     question: "Berapa lama proses pembuatan website di AHONKA?",
@@ -33,6 +37,16 @@ const faqs = [
 ];
 
 export default function FAQ() {
+  const [openItems, setOpenItems] = useState<number[]>([]);
+
+  const toggleFAQ = (index: number) => {
+    setOpenItems((current) =>
+      current.includes(index)
+        ? current.filter((item) => item !== index)
+        : [...current, index]
+    );
+  };
+
   return (
     <section
       id="faq"
@@ -57,39 +71,68 @@ export default function FAQ() {
           </p>
         </div>
 
-        {/* FAQ List */}
-        <div className="mx-auto max-w-4xl">
-          {faqs.map((faq, index) => (
-            <details
-              key={faq.question}
-              className="group border-b border-border-subtle"
-              open={index === 0}
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-left">
-                <div className="flex items-start gap-5">
-                  <span className="pt-0.5 font-mono text-xs text-secondary">
-                    0{index + 1}
-                  </span>
+        {/* FAQ Grid */}
+        <div className="grid grid-cols-1 gap-x-12 md:grid-cols-2">
+          {faqs.map((faq, index) => {
+            const isOpen = openItems.includes(index);
 
-                  <span className="font-headline text-base font-semibold tracking-tight text-primary transition-colors group-hover:text-secondary sm:text-lg">
-                    {faq.question}
+            return (
+              <div
+                key={faq.question}
+                className="border-b border-border-subtle"
+              >
+                <button
+                  type="button"
+                  onClick={() => toggleFAQ(index)}
+                  aria-expanded={isOpen}
+                  className="flex w-full cursor-pointer items-center justify-between gap-5 py-6 text-left"
+                >
+                  <div className="flex items-start gap-4">
+                    <span className="pt-0.5 font-mono text-xs text-secondary">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+
+                    <span className="font-headline text-base font-semibold tracking-tight text-primary transition-colors duration-300 hover:text-secondary sm:text-lg">
+                      {faq.question}
+                    </span>
+                  </div>
+
+                  <span
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center border transition-all duration-300 ease-in-out ${
+                      isOpen
+                        ? "border-accent bg-accent text-primary"
+                        : "border-border-subtle bg-bg-main text-primary"
+                    }`}
+                  >
+                    <span
+                      className={`material-symbols-outlined text-xl transition-transform duration-300 ease-in-out ${
+                        isOpen ? "rotate-45" : "rotate-0"
+                      }`}
+                    >
+                      add
+                    </span>
                   </span>
+                </button>
+
+                <div
+                  className="grid transition-[grid-template-rows] duration-500 ease-in-out"
+                  style={{
+                    gridTemplateRows: isOpen ? "1fr" : "0fr",
+                  }}
+                >
+                  <div className="overflow-hidden">
+                    <p
+                      className={`max-w-3xl pb-7 pl-9 text-sm leading-relaxed text-muted transition-opacity duration-300 sm:pl-12 ${
+                        isOpen ? "opacity-100" : "opacity-0"
+                      }`}
+                    >
+                      {faq.answer}
+                    </p>
+                  </div>
                 </div>
-
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-border-subtle bg-bg-main text-primary transition-all group-open:border-accent group-open:bg-accent">
-                  <span className="material-symbols-outlined text-xl transition-transform duration-300 group-open:rotate-45">
-                    add
-                  </span>
-                </span>
-              </summary>
-
-              <div className="pb-7 pl-9 sm:pl-12">
-                <p className="max-w-3xl text-sm leading-relaxed text-muted">
-                  {faq.answer}
-                </p>
               </div>
-            </details>
-          ))}
+            );
+          })}
         </div>
 
         {/* Contact CTA */}

@@ -21,11 +21,11 @@ export default function CTABanner() {
           <div className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-accent/10 blur-[100px]" />
 
           <div className="relative z-10 max-w-3xl">
-            <div className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+            <div className="mb-5 font-label text-label-md font-semibold uppercase tracking-[0.12em] text-accent">
               Mari Mulai Proyek Anda
             </div>
 
-            <h2 className="font-headline text-3xl font-semibold leading-tight tracking-tight text-dark-text sm:text-4xl lg:text-5xl">
+            <h2 className="font-headline text-headline-lg-mobile font-bold text-dark-text lg:text-headline-lg">
               Punya Ide untuk Website Bisnis Anda?
               <span className="text-accent">
                 {" "}
@@ -33,7 +33,7 @@ export default function CTABanner() {
               </span>
             </h2>
 
-            <p className="mt-5 max-w-2xl text-sm leading-relaxed text-dark-text/75 sm:text-base">
+            <p className="mt-5 max-w-2xl text-body-md text-dark-text/75 lg:text-body-lg">
               Ceritakan kebutuhan dan tujuan bisnis Anda. Kami siap berdiskusi
               untuk menemukan solusi website yang tepat, terarah, dan sesuai
               dengan kebutuhan proyek Anda.
@@ -53,13 +53,13 @@ export default function CTABanner() {
                 </span>
               </a>
 
-              <span className="text-xs leading-relaxed text-dark-text/60 sm:text-sm">
+              <span className="text-body-sm text-dark-text/60">
                 Diskusikan ide, kebutuhan, dan ruang lingkup proyek Anda.
               </span>
             </div>
 
             <div className="mt-10 border-t border-white/15 pt-6">
-              <div className="flex flex-wrap gap-x-8 gap-y-3 text-xs text-dark-text/70">
+              <div className="flex flex-wrap gap-x-8 gap-y-3 text-body-sm text-dark-text/70">
                 <span className="flex items-center gap-2">
                   <span className="material-symbols-outlined text-base text-accent">
                     check_circle

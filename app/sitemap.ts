@@ -32,11 +32,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "daily",
       priority: 0.9,
     },
-    {
-      url: `${BASE_URL}/kontak`,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
+    
   ];
 
   const posts = await client.fetch<

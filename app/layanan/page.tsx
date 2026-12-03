@@ -1,9 +1,8 @@
-import { Suspense } from "react";
+
 import PageBanner from "@/components/PageBanner";
 import Services from "@/components/Services";
 import Advantages from "@/components/Advantages";
 import Workflow from "@/components/Workflow";
-import Pricing from "@/components/Pricing";
 import FAQ from "@/components/FAQ";
 
 export default function LayananPage() {
@@ -16,14 +15,9 @@ export default function LayananPage() {
       />
 
       <Services />
-      <Advantages />
       <Workflow />
-
-<Suspense fallback={null}>
-  <Pricing />
-</Suspense>
-
-<FAQ />
+      <Advantages />
+      <FAQ />
     </main>
   );
 }

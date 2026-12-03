@@ -10,24 +10,21 @@ export default async function BlogSection() {
 
   return (
     <section className="w-full bg-bg-main py-20 lg:py-28">
-      <div className="mx-auto max-w-[1280px] px-margin-mobile md:px-margin-tablet xl:px-margin">
+      <div className="mx-auto w-full max-w-[1440px] px-gutter-mobile md:px-margin-tablet lg:px-margin">
 
         {/* SECTION HEADER */}
         <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <span className="font-label text-xs font-bold uppercase tracking-[0.2em] text-muted">
-              Wawasan & Artikel
+            <span className="font-label text-label-md font-bold uppercase tracking-[0.12em] text-muted">
+              Wawasan Bisnis
             </span>
 
-            <h2 className="mt-4 font-headline text-3xl font-bold tracking-tight text-text-main sm:text-4xl lg:text-5xl">
-              Ide Digital untuk
-              <br />
-              <span className="text-muted">Bisnis Lebih Berkembang.</span>
+            <h2 className="mt-4 font-headline text-headline-lg-mobile font-bold text-text-main lg:text-headline-lg">
+              Catatan & Panduan
             </h2>
 
-            <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
-              Temukan insight, panduan, dan tips seputar website serta solusi
-              digital untuk mendukung perkembangan bisnis Anda.
+            <p className="mt-5 max-w-xl text-body-md text-muted lg:text-body-lg">
+              Ringkasan dan tips praktis seputar website serta kehadiran digital untuk mendukung pertumbuhan usaha.
             </p>
           </div>
 
@@ -49,10 +46,10 @@ export default async function BlogSection() {
           </div>
         ) : (
           <div className="border border-border-subtle bg-surface px-6 py-12 text-center">
-            <p className="font-headline text-xl font-semibold text-text-main">
+            <p className="font-headline text-headline-sm font-semibold text-text-main">
               Artikel segera hadir.
             </p>
-            <p className="mt-2 text-sm text-muted">
+            <p className="mt-2 text-body-md text-muted">
               Kami sedang menyiapkan insight dan informasi terbaru untuk Anda.
             </p>
           </div>

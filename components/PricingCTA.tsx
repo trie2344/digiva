@@ -1,0 +1,90 @@
+
+export default function PricingCTA() {
+  return (
+    <section
+      id="pricing-cta"
+      className="w-full border-t border-border-subtle/40 bg-surface py-20 md:py-28"
+    >
+      <div className="mx-auto w-full max-w-[1440px] px-gutter-mobile md:px-margin-tablet lg:px-margin">
+        <div className="relative overflow-hidden border border-white/10 bg-dark-surface px-7 py-12 sm:px-12 sm:py-16 lg:px-16 lg:py-20">
+          {/* Decorative Grid */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-[0.08]"
+            style={{
+              backgroundImage:
+                "linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)",
+              backgroundSize: "48px 48px",
+            }}
+          />
+
+          <div className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-accent/10 blur-[100px]" />
+
+          <div className="relative z-10 max-w-3xl">
+            <div className="mb-5 font-label text-label-md font-semibold uppercase tracking-[0.12em] text-accent">
+              Konsultasi Paket Website
+            </div>
+
+            <h2 className="font-headline text-headline-lg-mobile font-bold text-dark-text lg:text-headline-lg">
+              Masih Bingung Memilih Paket?
+              <span className="text-accent">
+                {" "}
+                Mari Diskusikan Kebutuhan Anda.
+              </span>
+            </h2>
+
+            <p className="mt-5 max-w-2xl text-body-md text-dark-text/75 lg:text-body-lg">
+              Setiap bisnis memiliki kebutuhan yang berbeda. Ceritakan rencana
+              dan tujuan Anda, kami siap membantu menentukan solusi website
+              serta paket yang paling sesuai.
+            </p>
+
+            <div className="mt-9 flex flex-col gap-5 sm:flex-row sm:items-center">
+              <a
+                href="https://wa.me/6287759375123?text=Halo%20AHONKA,%20saya%20ingin%20berkonsultasi%20mengenai%20paket%20website."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex min-h-14 items-center justify-center gap-3 bg-accent px-7 py-4 text-sm font-bold text-primary transition-colors hover:bg-accent-hover sm:text-base"
+              >
+                Konsultasikan Paket Anda
+
+                <span className="material-symbols-outlined text-xl transition-transform group-hover:translate-x-1">
+                  arrow_forward
+                </span>
+              </a>
+
+              <span className="text-body-sm text-dark-text/60">
+                Tanpa komitmen, mulai dengan diskusi.
+              </span>
+            </div>
+
+            <div className="mt-10 border-t border-white/15 pt-6">
+              <div className="flex flex-wrap gap-x-8 gap-y-3 text-body-sm text-dark-text/70">
+                <span className="flex items-center gap-2">
+                  <span className="material-symbols-outlined text-base text-accent">
+                    check_circle
+                  </span>
+                  Konsultasi Kebutuhan
+                </span>
+
+                <span className="flex items-center gap-2">
+                  <span className="material-symbols-outlined text-base text-accent">
+                    check_circle
+                  </span>
+                  Rekomendasi Paket
+                </span>
+
+                <span className="flex items-center gap-2">
+                  <span className="material-symbols-outlined text-base text-accent">
+                    check_circle
+                  </span>
+                  Penawaran yang Jelas
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

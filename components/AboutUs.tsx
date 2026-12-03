@@ -35,9 +35,9 @@ export default function AboutUs() {
     <p className="font-headline text-xl font-bold tracking-tight text-dark-text">
       AHONKA<span className="text-accent">.</span>
     </p>
-    <p className="mt-1 font-label text-[10px] uppercase tracking-wider text-white/50">
-      Digital Solution Studio
-    </p>
+    <p className="mt-1 font-label text-label-sm uppercase tracking-wider text-dark-text/50">
+  Digital Solution Studio
+</p>
   </div>
 
   {/* DECORATIVE INDEX */}
@@ -51,9 +51,9 @@ export default function AboutUs() {
         <div>
           <div className="mb-7 flex items-center gap-3">
             {/* <span className="h-px w-10 bg-accent" /> */}
-            <span className="font-label text-xs font-semibold uppercase tracking-[0.16em] text-muted">
-              Tentang Kami
-            </span>
+            <span className="font-label text-label-sm font-semibold uppercase tracking-[0.16em] text-muted">
+  Tentang Kami
+</span>
           </div>
 
           <h2 className="font-headline text-headline-lg-mobile font-bold leading-tight tracking-tight text-text-main md:text-headline-lg">
@@ -61,13 +61,13 @@ export default function AboutUs() {
   
 </h2>
 
-          <p className="mt-8 max-w-xl font-body text-body-md leading-relaxed text-muted md:text-body-lg">
+          <p className="mt-8 max-w-xl font-body text-body-md text-muted md:text-body-lg">
             AHONKA adalah studio solusi digital yang berfokus pada
             pengembangan website profesional untuk membantu bisnis
             membangun kehadiran online yang lebih kuat.
           </p>
 
-          <p className="mt-4 max-w-xl font-body text-body-md leading-relaxed text-muted md:text-body-lg">
+          <p className="mt-4 max-w-xl font-body text-body-md text-muted md:text-body-lg">
             Melalui perpaduan strategi, desain, dan teknologi, kami
             menghadirkan solusi website yang tidak hanya menarik secara
             visual, tetapi juga fungsional dan sesuai kebutuhan bisnis.
@@ -78,17 +78,16 @@ export default function AboutUs() {
               href="https://madebytrie.my.id"
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex min-h-14 items-center gap-5 bg-primary px-7 py-4 font-body text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-accent hover:text-primary"
-            >
+              className="group inline-flex min-h-14 items-center gap-5 bg-primary px-7 py-4 font-body text-sm font-semibold text-dark-text transition-all duration-300 hover:-translate-y-1 hover:bg-accent hover:text-primary">
               Kunjungi Website
               <span className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
                 ↗
               </span>
             </Link>
 
-            <span className="font-label text-[10px] uppercase tracking-wider text-muted">
-              Design / Development / Digital
-            </span>
+            <span className="font-label text-label-sm uppercase tracking-wider text-muted">
+  Design / Development / Digital
+</span>
           </div>
         </div>
       </div>
