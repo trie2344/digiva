@@ -48,6 +48,11 @@ export const metadata: Metadata = {
   description:
     "AHONKA — Digital Solution Studio. Solusi digital dan jasa pembuatan website profesional untuk mengembangkan bisnis Anda.",
 
+  icons: {
+    icon: "/icon.png",
+    apple: "/apple-icon.png",
+  },
+  
   verification: {
     google: "Nfixs8MeSYfXvQleKal86XPj2A7rpjEKP2yhqAxwFGM",
   },

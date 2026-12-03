@@ -250,7 +250,6 @@ export default function PortfolioClient({
                         src={project.imageUrl}
                         alt={project.imageAlt || project.title}
                         loading="lazy"
-                        crossOrigin="anonymous"
                         onLoad={(event) => {
                           const color = getDominantAccentColor(
                             event.currentTarget
